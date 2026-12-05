@@ -1,0 +1,21 @@
+{
+  "licenseFile": "tools/licenses/FFmpeg-GPL-3.0.txt",
+  "distributor": "gyan.dev",
+  "source": "https://www.gyan.dev/ffmpeg/builds/ffmpeg-release-essentials.zip",
+  "sha256": "b9bbbb3acece000cbeec994f856649354e52c773807841e78908374b24d658fd",
+  "license": "GPL-3.0-or-later",
+  "officialDistributorReference": "https://ffmpeg.org/download.html",
+  "version": "9.1-essentials_build",
+  "checksumSource": "https://www.gyan.dev/ffmpeg/builds/ffmpeg-release-essentials.zip.sha256",
+  "note": "Release alias can change. Pinned SHA-256 must match; retained archive supports offline reinstall.",
+  "binaries": [
+    {
+      "sha256": "ed8f66cb877087a96f5bbb40a2944f0e764f2ad8870d5cb647360d912e62bc07",
+      "file": "tools/ffmpeg/ffmpeg-9.1-essentials_build/bin/ffmpeg.exe"
+    },
+    {
+      "sha256": "df0199f606faa88e9ad192732a7c3987acfb647663534c297772e17730611a08",
+      "file": "tools/ffmpeg/ffmpeg-9.1-essentials_build/bin/ffprobe.exe"
+    }
+  ]
+}

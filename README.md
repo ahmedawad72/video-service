@@ -32,11 +32,11 @@ The API can host processing locally or run with the separate Worker. A persisten
 4. The service records the published attempt and changes the video state to `Ready`.
 5. `GET /api/v1/videos/{id}` reports status; the playback and media endpoints serve the published HLS output.
 
-Failed jobs can be retried when eligible. Delete uses a cleanup job and retains the record's lifecycle state. See [architecture](docs/ARCHITECTURE.md) and [API contract](docs/API_CONTRACT.md) for details; some older planning sections in those documents describe proposals rather than the latest implementation.
+Failed jobs can be retried when eligible. Delete uses a cleanup job and retains the record's lifecycle state.
 
 ## Run locally
 
-**Prerequisites:** Windows with PowerShell 7 and .NET SDK `10.0.401` (pinned in `global.json`). The service-local setup script prepares the pinned FFmpeg tools and dependencies; see [local setup](docs/LOCAL_SETUP.md) for full requirements.
+**Prerequisites:** Windows with PowerShell 7 and .NET SDK `10.0.401` (pinned in `global.json`). The service-local setup script prepares the pinned FFmpeg tools, restores packages, applies local SQLite migrations, and generates synthetic fixtures. Run the commands from the repository root.
 
 ```powershell
 ./tools/Setup-M0.ps1
@@ -54,16 +54,11 @@ Open `http://127.0.0.1:5187/` for the standalone test page. The API binds to loo
 ./tools/Test-M4.ps1 -Mode benchmark
 ```
 
-The [M4 evaluation](docs/M4_RESULTS.md) reports 78 passing xUnit tests and local synthetic-media runs covering HLS publication, recovery, and A/V sync. The [benchmark methodology and measurements](docs/VIDEO_SERVICE_BENCHMARKS.md) are machine-specific and do not establish production throughput. Browser network throttling and broader playback acceptance remain open in the [browser checklist](docs/M4_BROWSER_CHECKLIST.md).
+The local M4 evaluation recorded 78 passing xUnit tests and synthetic-media runs covering HLS publication, recovery, and A/V sync. These results are machine-specific and do not establish production throughput. Browser network throttling and broader playback acceptance remain open.
+
+Raw local benchmark artifacts, environment details, databases, and generated media are excluded from this repository. The evaluation scripts can generate new evidence on a local machine.
 
 This repository focuses on the video processing core. It does not include accounts, billing, a customer dashboard, or public deployment.
-
-## Documentation
-
-- [Project plan](docs/PROJECT_PLAN.md) and [architecture decisions](docs/DECISIONS.md)
-- [M3 recovery and lifecycle results](docs/M3_RESULTS.md)
-- [M4 evaluation and benchmark evidence](docs/M4_RESULTS.md)
-- [Local setup](docs/LOCAL_SETUP.md)
 
 ## Author
 

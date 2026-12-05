@@ -1,0 +1,12 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/VideoService.Worker/VideoService.Worker.csproj" />
+    <Project Path="src/VideoService.Api/VideoService.Api.csproj" />
+    <Project Path="src/VideoService.Application/VideoService.Application.csproj" />
+    <Project Path="src/VideoService.Core/VideoService.Core.csproj" />
+    <Project Path="src/VideoService.Infrastructure/VideoService.Infrastructure.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/VideoService.IntegrationTests/VideoService.IntegrationTests.csproj" />
+  </Folder>
+</Solution>

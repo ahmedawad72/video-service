@@ -1,0 +1,10 @@
+{
+  "sha256": "d1e3fb5d876fae924a1073d8c6cef04c5ccd327a4bddc9e8ece575b0aad68742",
+  "licenseFile": "src/VideoService.Api/wwwroot/vendor/hls-LICENSE.txt",
+  "name": "hls.js",
+  "integrity": "sha512-E3a5VwgXimGHwpRGV+WxRTKeSp2DW5DI5MWv34ulL3t5UNmyJWCQ1KmLEHbYzcfThfXG8amBL+fCYPneGHC4VA==",
+  "version": "1.6.15",
+  "license": "Apache-2.0",
+  "assetSha256": "413a83e2bb0c77ed0bf0be105d539d17ef45dfd984a0b13ecd3b14a901383938",
+  "source": "https://registry.npmjs.org/hls.js/-/hls.js-1.6.15.tgz"
+}

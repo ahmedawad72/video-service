@@ -1,0 +1,542 @@
+[
+  {
+    "id": "dotnet-ef",
+    "version": "10.0.12",
+    "source": "https://api.nuget.org/v3-flatcontainer/dotnet-ef/10.0.12/dotnet-ef.10.0.12.nupkg",
+    "sha256": "5a671dbb0a6a31a0e01ee6157a7d5a11c7de1323d2fcc43c849f4f99064ca247",
+    "licenseType": "expression",
+    "license": "MIT",
+    "localArchive": ".local/nuget/packages/dotnet-ef/10.0.12/dotnet-ef.10.0.12.nupkg"
+  },
+  {
+    "id": "Humanizer.Core",
+    "version": "2.14.1",
+    "source": "https://api.nuget.org/v3-flatcontainer/humanizer.core/2.14.1/humanizer.core.2.14.1.nupkg",
+    "sha256": "117be88dd74fbbef492a0386f4d4908144df5aad51a4e630eda7710cf28327aa",
+    "licenseType": "expression",
+    "license": "MIT",
+    "localArchive": ".local/nuget/packages/humanizer.core/2.14.1/humanizer.core.2.14.1.nupkg"
+  },
+  {
+    "id": "Microsoft.Build.Framework",
+    "version": "17.11.31",
+    "source": "https://api.nuget.org/v3-flatcontainer/microsoft.build.framework/17.11.31/microsoft.build.framework.17.11.31.nupkg",
+    "sha256": "612e28012ae60b976666bc7924f4bb49f2a652920912b954a550ec53756b7c51",
+    "licenseType": "expression",
+    "license": "MIT",
+    "localArchive": ".local/nuget/packages/microsoft.build.framework/17.11.31/microsoft.build.framework.17.11.31.nupkg"
+  },
+  {
+    "id": "Microsoft.Build.Framework",
+    "version": "18.0.2",
+    "source": "https://api.nuget.org/v3-flatcontainer/microsoft.build.framework/18.0.2/microsoft.build.framework.18.0.2.nupkg",
+    "sha256": "7cedf5280743b36274454603d68bfd501dee72c6c02da9fb2b461d596fb283b0",
+    "licenseType": "expression",
+    "license": "MIT",
+    "localArchive": ".local/nuget/packages/microsoft.build.framework/18.0.2/microsoft.build.framework.18.0.2.nupkg"
+  },
+  {
+    "id": "Microsoft.CodeAnalysis.Analyzers",
+    "version": "3.11.0",
+    "source": "https://api.nuget.org/v3-flatcontainer/microsoft.codeanalysis.analyzers/3.11.0/microsoft.codeanalysis.analyzers.3.11.0.nupkg",
+    "sha256": "850da5e84e8f3b89bb8be66c7c5944c7ef7752c2cfa38218df00e4346d75fd2c",
+    "licenseType": "expression",
+    "license": "MIT",
+    "localArchive": ".local/nuget/packages/microsoft.codeanalysis.analyzers/3.11.0/microsoft.codeanalysis.analyzers.3.11.0.nupkg"
+  },
+  {
+    "id": "Microsoft.CodeAnalysis.Common",
+    "version": "5.0.0",
+    "source": "https://api.nuget.org/v3-flatcontainer/microsoft.codeanalysis.common/5.0.0/microsoft.codeanalysis.common.5.0.0.nupkg",
+    "sha256": "83800bbc148dc8712649bd65e5316d596ef31248919a1a8bc785d666ef6caf65",
+    "licenseType": "expression",
+    "license": "MIT",
+    "localArchive": ".local/nuget/packages/microsoft.codeanalysis.common/5.0.0/microsoft.codeanalysis.common.5.0.0.nupkg"
+  },
+  {
+    "id": "Microsoft.CodeAnalysis.CSharp",
+    "version": "5.0.0",
+    "source": "https://api.nuget.org/v3-flatcontainer/microsoft.codeanalysis.csharp/5.0.0/microsoft.codeanalysis.csharp.5.0.0.nupkg",
+    "sha256": "72d042910185a47ff14f9ad1137c626eef58c4f0f5d3c46e0b86b8676e64a06f",
+    "licenseType": "expression",
+    "license": "MIT",
+    "localArchive": ".local/nuget/packages/microsoft.codeanalysis.csharp/5.0.0/microsoft.codeanalysis.csharp.5.0.0.nupkg"
+  },
+  {
+    "id": "Microsoft.CodeAnalysis.CSharp.Workspaces",
+    "version": "5.0.0",
+    "source": "https://api.nuget.org/v3-flatcontainer/microsoft.codeanalysis.csharp.workspaces/5.0.0/microsoft.codeanalysis.csharp.workspaces.5.0.0.nupkg",
+    "sha256": "c9655c2edfdfd82a2e39f172f7aea094676d485cbe45c82b53575df54b652ff4",
+    "licenseType": "expression",
+    "license": "MIT",
+    "localArchive": ".local/nuget/packages/microsoft.codeanalysis.csharp.workspaces/5.0.0/microsoft.codeanalysis.csharp.workspaces.5.0.0.nupkg"
+  },
+  {
+    "id": "Microsoft.CodeAnalysis.Workspaces.Common",
+    "version": "5.0.0",
+    "source": "https://api.nuget.org/v3-flatcontainer/microsoft.codeanalysis.workspaces.common/5.0.0/microsoft.codeanalysis.workspaces.common.5.0.0.nupkg",
+    "sha256": "062af97b5804860410eaea509952901c028b45f7a702eeb40c0ccdba936766c4",
+    "licenseType": "expression",
+    "license": "MIT",
+    "localArchive": ".local/nuget/packages/microsoft.codeanalysis.workspaces.common/5.0.0/microsoft.codeanalysis.workspaces.common.5.0.0.nupkg"
+  },
+  {
+    "id": "Microsoft.CodeAnalysis.Workspaces.MSBuild",
+    "version": "5.0.0",
+    "source": "https://api.nuget.org/v3-flatcontainer/microsoft.codeanalysis.workspaces.msbuild/5.0.0/microsoft.codeanalysis.workspaces.msbuild.5.0.0.nupkg",
+    "sha256": "fb9f3e8aa4dac93884d290daa20d54f268da0c0f1b34d0cb03c823090659b9da",
+    "licenseType": "expression",
+    "license": "MIT",
+    "localArchive": ".local/nuget/packages/microsoft.codeanalysis.workspaces.msbuild/5.0.0/microsoft.codeanalysis.workspaces.msbuild.5.0.0.nupkg"
+  },
+  {
+    "id": "Microsoft.CodeCoverage",
+    "version": "17.14.1",
+    "source": "https://api.nuget.org/v3-flatcontainer/microsoft.codecoverage/17.14.1/microsoft.codecoverage.17.14.1.nupkg",
+    "sha256": "7fc432b46f06bd1a0fe3baced8a1269c32f1229c9eb1aab6e931630dd5b8d06b",
+    "licenseType": "expression",
+    "license": "MIT",
+    "localArchive": ".local/nuget/packages/microsoft.codecoverage/17.14.1/microsoft.codecoverage.17.14.1.nupkg"
+  },
+  {
+    "id": "Microsoft.Data.Sqlite.Core",
+    "version": "10.0.12",
+    "source": "https://api.nuget.org/v3-flatcontainer/microsoft.data.sqlite.core/10.0.12/microsoft.data.sqlite.core.10.0.12.nupkg",
+    "sha256": "5e8ed353006dadf55d5c7f56d237321c20bb10c786262e6b25526756e1036332",
+    "licenseType": "expression",
+    "license": "MIT",
+    "localArchive": ".local/nuget/packages/microsoft.data.sqlite.core/10.0.12/microsoft.data.sqlite.core.10.0.12.nupkg"
+  },
+  {
+    "id": "Microsoft.EntityFrameworkCore",
+    "version": "10.0.12",
+    "source": "https://api.nuget.org/v3-flatcontainer/microsoft.entityframeworkcore/10.0.12/microsoft.entityframeworkcore.10.0.12.nupkg",
+    "sha256": "7e9f98370ce04178d704d1bc6a3b86bda1c254230f1e487e4fa666f2cb8323f5",
+    "licenseType": "expression",
+    "license": "MIT",
+    "localArchive": ".local/nuget/packages/microsoft.entityframeworkcore/10.0.12/microsoft.entityframeworkcore.10.0.12.nupkg"
+  },
+  {
+    "id": "Microsoft.EntityFrameworkCore.Abstractions",
+    "version": "10.0.12",
+    "source": "https://api.nuget.org/v3-flatcontainer/microsoft.entityframeworkcore.abstractions/10.0.12/microsoft.entityframeworkcore.abstractions.10.0.12.nupkg",
+    "sha256": "6b5d47aec9ac71ff5cf4248210cbaa810bd4031bf8fabc68d5440a8aad3a67d1",
+    "licenseType": "expression",
+    "license": "MIT",
+    "localArchive": ".local/nuget/packages/microsoft.entityframeworkcore.abstractions/10.0.12/microsoft.entityframeworkcore.abstractions.10.0.12.nupkg"
+  },
+  {
+    "id": "Microsoft.EntityFrameworkCore.Analyzers",
+    "version": "10.0.12",
+    "source": "https://api.nuget.org/v3-flatcontainer/microsoft.entityframeworkcore.analyzers/10.0.12/microsoft.entityframeworkcore.analyzers.10.0.12.nupkg",
+    "sha256": "cf3991f30bc2fc2bfc08c372987fa5eec4dfd9906eb1871233c4172f829b2714",
+    "licenseType": "expression",
+    "license": "MIT",
+    "localArchive": ".local/nuget/packages/microsoft.entityframeworkcore.analyzers/10.0.12/microsoft.entityframeworkcore.analyzers.10.0.12.nupkg"
+  },
+  {
+    "id": "Microsoft.EntityFrameworkCore.Design",
+    "version": "10.0.12",
+    "source": "https://api.nuget.org/v3-flatcontainer/microsoft.entityframeworkcore.design/10.0.12/microsoft.entityframeworkcore.design.10.0.12.nupkg",
+    "sha256": "10bc05d1d7b79bb88ee5165904c244ca3ce3827ecfcacc0574f98c150baa93ef",
+    "licenseType": "expression",
+    "license": "MIT",
+    "localArchive": ".local/nuget/packages/microsoft.entityframeworkcore.design/10.0.12/microsoft.entityframeworkcore.design.10.0.12.nupkg"
+  },
+  {
+    "id": "Microsoft.EntityFrameworkCore.Relational",
+    "version": "10.0.12",
+    "source": "https://api.nuget.org/v3-flatcontainer/microsoft.entityframeworkcore.relational/10.0.12/microsoft.entityframeworkcore.relational.10.0.12.nupkg",
+    "sha256": "993a89827edc7a0d36d3861e7e965af4f345717f02154841fc3f34ee087c5792",
+    "licenseType": "expression",
+    "license": "MIT",
+    "localArchive": ".local/nuget/packages/microsoft.entityframeworkcore.relational/10.0.12/microsoft.entityframeworkcore.relational.10.0.12.nupkg"
+  },
+  {
+    "id": "Microsoft.EntityFrameworkCore.Sqlite",
+    "version": "10.0.12",
+    "source": "https://api.nuget.org/v3-flatcontainer/microsoft.entityframeworkcore.sqlite/10.0.12/microsoft.entityframeworkcore.sqlite.10.0.12.nupkg",
+    "sha256": "914345c27b9294e45314670ac1ff3510d71123c894e6df3a910b0313d3b9aa07",
+    "licenseType": "expression",
+    "license": "MIT",
+    "localArchive": ".local/nuget/packages/microsoft.entityframeworkcore.sqlite/10.0.12/microsoft.entityframeworkcore.sqlite.10.0.12.nupkg"
+  },
+  {
+    "id": "Microsoft.EntityFrameworkCore.Sqlite.Core",
+    "version": "10.0.12",
+    "source": "https://api.nuget.org/v3-flatcontainer/microsoft.entityframeworkcore.sqlite.core/10.0.12/microsoft.entityframeworkcore.sqlite.core.10.0.12.nupkg",
+    "sha256": "bc684b844caec77c45fe6435654b4ea91d6d665a55f9abf8f331710461d2bf31",
+    "licenseType": "expression",
+    "license": "MIT",
+    "localArchive": ".local/nuget/packages/microsoft.entityframeworkcore.sqlite.core/10.0.12/microsoft.entityframeworkcore.sqlite.core.10.0.12.nupkg"
+  },
+  {
+    "id": "Microsoft.Extensions.Caching.Abstractions",
+    "version": "10.0.12",
+    "source": "https://api.nuget.org/v3-flatcontainer/microsoft.extensions.caching.abstractions/10.0.12/microsoft.extensions.caching.abstractions.10.0.12.nupkg",
+    "sha256": "ee944e3c5912ffc6193624aab6e75d28a449f1d4617cbc92860db2c058c616bc",
+    "licenseType": "expression",
+    "license": "MIT",
+    "localArchive": ".local/nuget/packages/microsoft.extensions.caching.abstractions/10.0.12/microsoft.extensions.caching.abstractions.10.0.12.nupkg"
+  },
+  {
+    "id": "Microsoft.Extensions.Caching.Memory",
+    "version": "10.0.12",
+    "source": "https://api.nuget.org/v3-flatcontainer/microsoft.extensions.caching.memory/10.0.12/microsoft.extensions.caching.memory.10.0.12.nupkg",
+    "sha256": "79eb1513cf083ed4bfa773621c59203a8225c750378095d71165d6823012d8ca",
+    "licenseType": "expression",
+    "license": "MIT",
+    "localArchive": ".local/nuget/packages/microsoft.extensions.caching.memory/10.0.12/microsoft.extensions.caching.memory.10.0.12.nupkg"
+  },
+  {
+    "id": "Microsoft.Extensions.Configuration.Abstractions",
+    "version": "10.0.12",
+    "source": "https://api.nuget.org/v3-flatcontainer/microsoft.extensions.configuration.abstractions/10.0.12/microsoft.extensions.configuration.abstractions.10.0.12.nupkg",
+    "sha256": "f7397df285cb2a34c88a6929710c0b8ed84913382e2ae708f734060bc091ce51",
+    "licenseType": "expression",
+    "license": "MIT",
+    "localArchive": ".local/nuget/packages/microsoft.extensions.configuration.abstractions/10.0.12/microsoft.extensions.configuration.abstractions.10.0.12.nupkg"
+  },
+  {
+    "id": "Microsoft.Extensions.DependencyInjection",
+    "version": "10.0.12",
+    "source": "https://api.nuget.org/v3-flatcontainer/microsoft.extensions.dependencyinjection/10.0.12/microsoft.extensions.dependencyinjection.10.0.12.nupkg",
+    "sha256": "b979c630191f6c48b548cad866d8224a0ed0e6e7be0aba87f454b57597b63779",
+    "licenseType": "expression",
+    "license": "MIT",
+    "localArchive": ".local/nuget/packages/microsoft.extensions.dependencyinjection/10.0.12/microsoft.extensions.dependencyinjection.10.0.12.nupkg"
+  },
+  {
+    "id": "Microsoft.Extensions.DependencyInjection",
+    "version": "9.0.0",
+    "source": "https://api.nuget.org/v3-flatcontainer/microsoft.extensions.dependencyinjection/9.0.0/microsoft.extensions.dependencyinjection.9.0.0.nupkg",
+    "sha256": "7401f9d8f3e54cb9fb5fed5a23fee7a5dac3ccc1053cc5d1bf88ac5756bed789",
+    "licenseType": "expression",
+    "license": "MIT",
+    "localArchive": ".local/nuget/packages/microsoft.extensions.dependencyinjection/9.0.0/microsoft.extensions.dependencyinjection.9.0.0.nupkg"
+  },
+  {
+    "id": "Microsoft.Extensions.DependencyInjection.Abstractions",
+    "version": "10.0.12",
+    "source": "https://api.nuget.org/v3-flatcontainer/microsoft.extensions.dependencyinjection.abstractions/10.0.12/microsoft.extensions.dependencyinjection.abstractions.10.0.12.nupkg",
+    "sha256": "4664fab0ac4b56b8935333f59ee9e7801c8ab96de7c57cb3b6eb8192a5a61c55",
+    "licenseType": "expression",
+    "license": "MIT",
+    "localArchive": ".local/nuget/packages/microsoft.extensions.dependencyinjection.abstractions/10.0.12/microsoft.extensions.dependencyinjection.abstractions.10.0.12.nupkg"
+  },
+  {
+    "id": "Microsoft.Extensions.DependencyModel",
+    "version": "10.0.12",
+    "source": "https://api.nuget.org/v3-flatcontainer/microsoft.extensions.dependencymodel/10.0.12/microsoft.extensions.dependencymodel.10.0.12.nupkg",
+    "sha256": "b47be2500b09c9f1b8bc7b193eaaa7a515e8218b0dfb5a43b03f45b2ceb317ff",
+    "licenseType": "expression",
+    "license": "MIT",
+    "localArchive": ".local/nuget/packages/microsoft.extensions.dependencymodel/10.0.12/microsoft.extensions.dependencymodel.10.0.12.nupkg"
+  },
+  {
+    "id": "Microsoft.Extensions.Logging",
+    "version": "10.0.12",
+    "source": "https://api.nuget.org/v3-flatcontainer/microsoft.extensions.logging/10.0.12/microsoft.extensions.logging.10.0.12.nupkg",
+    "sha256": "539919dc90956d273ac67d24e99ae7d92a893848b6efd368c1d0e61e5bc955a9",
+    "licenseType": "expression",
+    "license": "MIT",
+    "localArchive": ".local/nuget/packages/microsoft.extensions.logging/10.0.12/microsoft.extensions.logging.10.0.12.nupkg"
+  },
+  {
+    "id": "Microsoft.Extensions.Logging",
+    "version": "9.0.0",
+    "source": "https://api.nuget.org/v3-flatcontainer/microsoft.extensions.logging/9.0.0/microsoft.extensions.logging.9.0.0.nupkg",
+    "sha256": "911d7a73e37c9d0ad67982da8ea9d73e0ed18978d931214b9ca2c4b3855f8dc3",
+    "licenseType": "expression",
+    "license": "MIT",
+    "localArchive": ".local/nuget/packages/microsoft.extensions.logging/9.0.0/microsoft.extensions.logging.9.0.0.nupkg"
+  },
+  {
+    "id": "Microsoft.Extensions.Logging.Abstractions",
+    "version": "10.0.12",
+    "source": "https://api.nuget.org/v3-flatcontainer/microsoft.extensions.logging.abstractions/10.0.12/microsoft.extensions.logging.abstractions.10.0.12.nupkg",
+    "sha256": "34eaaa60afb61ed3d86e2e2669eae0c690d0e237e8a7066ba5bdb45a386709e7",
+    "licenseType": "expression",
+    "license": "MIT",
+    "localArchive": ".local/nuget/packages/microsoft.extensions.logging.abstractions/10.0.12/microsoft.extensions.logging.abstractions.10.0.12.nupkg"
+  },
+  {
+    "id": "Microsoft.Extensions.Logging.Abstractions",
+    "version": "9.0.0",
+    "source": "https://api.nuget.org/v3-flatcontainer/microsoft.extensions.logging.abstractions/9.0.0/microsoft.extensions.logging.abstractions.9.0.0.nupkg",
+    "sha256": "8814ecf6dc2359715e111b78084ae42087282595358eb775456088f15e63eca5",
+    "licenseType": "expression",
+    "license": "MIT",
+    "localArchive": ".local/nuget/packages/microsoft.extensions.logging.abstractions/9.0.0/microsoft.extensions.logging.abstractions.9.0.0.nupkg"
+  },
+  {
+    "id": "Microsoft.Extensions.Options",
+    "version": "10.0.12",
+    "source": "https://api.nuget.org/v3-flatcontainer/microsoft.extensions.options/10.0.12/microsoft.extensions.options.10.0.12.nupkg",
+    "sha256": "eec90916f11d84ea41e942b59cbf82f1e32726d87e99be7ee2b2424e31570ff7",
+    "licenseType": "expression",
+    "license": "MIT",
+    "localArchive": ".local/nuget/packages/microsoft.extensions.options/10.0.12/microsoft.extensions.options.10.0.12.nupkg"
+  },
+  {
+    "id": "Microsoft.Extensions.Options",
+    "version": "9.0.0",
+    "source": "https://api.nuget.org/v3-flatcontainer/microsoft.extensions.options/9.0.0/microsoft.extensions.options.9.0.0.nupkg",
+    "sha256": "0d3e5eb80418fc8b41e4b3c8f16229e839ddd254af0513f7e6f1643970baf1c9",
+    "licenseType": "expression",
+    "license": "MIT",
+    "localArchive": ".local/nuget/packages/microsoft.extensions.options/9.0.0/microsoft.extensions.options.9.0.0.nupkg"
+  },
+  {
+    "id": "Microsoft.Extensions.Primitives",
+    "version": "10.0.12",
+    "source": "https://api.nuget.org/v3-flatcontainer/microsoft.extensions.primitives/10.0.12/microsoft.extensions.primitives.10.0.12.nupkg",
+    "sha256": "97ee742afe0cb0634558262f925cc112b5882d09db8d169575e559031da63922",
+    "licenseType": "expression",
+    "license": "MIT",
+    "localArchive": ".local/nuget/packages/microsoft.extensions.primitives/10.0.12/microsoft.extensions.primitives.10.0.12.nupkg"
+  },
+  {
+    "id": "Microsoft.Extensions.Primitives",
+    "version": "9.0.0",
+    "source": "https://api.nuget.org/v3-flatcontainer/microsoft.extensions.primitives/9.0.0/microsoft.extensions.primitives.9.0.0.nupkg",
+    "sha256": "64d2eeb0ad4246eab9059619303a9acf4e0f20a49c13667bb12dad7a153b109b",
+    "licenseType": "expression",
+    "license": "MIT",
+    "localArchive": ".local/nuget/packages/microsoft.extensions.primitives/9.0.0/microsoft.extensions.primitives.9.0.0.nupkg"
+  },
+  {
+    "id": "Microsoft.NET.Test.Sdk",
+    "version": "17.14.1",
+    "source": "https://api.nuget.org/v3-flatcontainer/microsoft.net.test.sdk/17.14.1/microsoft.net.test.sdk.17.14.1.nupkg",
+    "sha256": "9995330c5bc5a7bc759caadc9d17748616cdbb983c11062df122a74607614ff0",
+    "licenseType": "expression",
+    "license": "MIT",
+    "localArchive": ".local/nuget/packages/microsoft.net.test.sdk/17.14.1/microsoft.net.test.sdk.17.14.1.nupkg"
+  },
+  {
+    "id": "Microsoft.TestPlatform.ObjectModel",
+    "version": "17.14.1",
+    "source": "https://api.nuget.org/v3-flatcontainer/microsoft.testplatform.objectmodel/17.14.1/microsoft.testplatform.objectmodel.17.14.1.nupkg",
+    "sha256": "40c7fa3bec34213fb5e8caf3a3bc27f8ddb47f72f5fe60e1b3faa3984a35ad8b",
+    "licenseType": "expression",
+    "license": "MIT",
+    "localArchive": ".local/nuget/packages/microsoft.testplatform.objectmodel/17.14.1/microsoft.testplatform.objectmodel.17.14.1.nupkg"
+  },
+  {
+    "id": "Microsoft.TestPlatform.TestHost",
+    "version": "17.14.1",
+    "source": "https://api.nuget.org/v3-flatcontainer/microsoft.testplatform.testhost/17.14.1/microsoft.testplatform.testhost.17.14.1.nupkg",
+    "sha256": "d5cc4759cbc7443ee8ad0dc41043cfc55184913a71a26d7fce82020bd4889c9b",
+    "licenseType": "expression",
+    "license": "MIT",
+    "localArchive": ".local/nuget/packages/microsoft.testplatform.testhost/17.14.1/microsoft.testplatform.testhost.17.14.1.nupkg"
+  },
+  {
+    "id": "Microsoft.VisualStudio.SolutionPersistence",
+    "version": "1.0.52",
+    "source": "https://api.nuget.org/v3-flatcontainer/microsoft.visualstudio.solutionpersistence/1.0.52/microsoft.visualstudio.solutionpersistence.1.0.52.nupkg",
+    "sha256": "29918fb4e5dee87bfc46b91cb20a0b29347268249c2294046b6361341de2397c",
+    "licenseType": "expression",
+    "license": "MIT",
+    "localArchive": ".local/nuget/packages/microsoft.visualstudio.solutionpersistence/1.0.52/microsoft.visualstudio.solutionpersistence.1.0.52.nupkg"
+  },
+  {
+    "id": "Mono.TextTemplating",
+    "version": "3.0.0",
+    "source": "https://api.nuget.org/v3-flatcontainer/mono.texttemplating/3.0.0/mono.texttemplating.3.0.0.nupkg",
+    "sha256": "5658060ef80d65becc7816c86780c4d8d9ff8f6683f64e97a8d1e70125120ebd",
+    "licenseType": "expression",
+    "license": "MIT",
+    "localArchive": ".local/nuget/packages/mono.texttemplating/3.0.0/mono.texttemplating.3.0.0.nupkg"
+  },
+  {
+    "id": "Newtonsoft.Json",
+    "version": "13.0.3",
+    "source": "https://api.nuget.org/v3-flatcontainer/newtonsoft.json/13.0.3/newtonsoft.json.13.0.3.nupkg",
+    "sha256": "872fc189e638ab1056555b03aaa38f68bcb54286e221aa646eb1129babf63c77",
+    "licenseType": "expression",
+    "license": "MIT",
+    "localArchive": ".local/nuget/packages/newtonsoft.json/13.0.3/newtonsoft.json.13.0.3.nupkg"
+  },
+  {
+    "id": "Newtonsoft.Json",
+    "version": "13.0.4",
+    "source": "https://api.nuget.org/v3-flatcontainer/newtonsoft.json/13.0.4/newtonsoft.json.13.0.4.nupkg",
+    "sha256": "f09081d457405baf35a973fa0c50d6bf272ed683f2568c5a620a49da952f6529",
+    "licenseType": "expression",
+    "license": "MIT",
+    "localArchive": ".local/nuget/packages/newtonsoft.json/13.0.4/newtonsoft.json.13.0.4.nupkg"
+  },
+  {
+    "id": "SQLitePCLRaw.bundle_e_sqlite3",
+    "version": "2.1.12",
+    "source": "https://api.nuget.org/v3-flatcontainer/sqlitepclraw.bundle_e_sqlite3/2.1.12/sqlitepclraw.bundle_e_sqlite3.2.1.12.nupkg",
+    "sha256": "a9a06e6b5a313f6ef3675f91997d012adeffe8aa9e1ffd69ed46a4e685b054e1",
+    "licenseType": "expression",
+    "license": "Apache-2.0",
+    "localArchive": ".local/nuget/packages/sqlitepclraw.bundle_e_sqlite3/2.1.12/sqlitepclraw.bundle_e_sqlite3.2.1.12.nupkg"
+  },
+  {
+    "id": "SQLitePCLRaw.core",
+    "version": "2.1.12",
+    "source": "https://api.nuget.org/v3-flatcontainer/sqlitepclraw.core/2.1.12/sqlitepclraw.core.2.1.12.nupkg",
+    "sha256": "af06904138ffa6dc95a599133d64d254716d6facc7543a6b3b910793dae9dca5",
+    "licenseType": "expression",
+    "license": "Apache-2.0",
+    "localArchive": ".local/nuget/packages/sqlitepclraw.core/2.1.12/sqlitepclraw.core.2.1.12.nupkg"
+  },
+  {
+    "id": "SQLitePCLRaw.lib.e_sqlite3",
+    "version": "2.1.12",
+    "source": "https://api.nuget.org/v3-flatcontainer/sqlitepclraw.lib.e_sqlite3/2.1.12/sqlitepclraw.lib.e_sqlite3.2.1.12.nupkg",
+    "sha256": "4a22c02ffcf489792903cf263def9fce27739716883f965f0b5eeff1637430ac",
+    "licenseType": "expression",
+    "license": "Apache-2.0",
+    "localArchive": ".local/nuget/packages/sqlitepclraw.lib.e_sqlite3/2.1.12/sqlitepclraw.lib.e_sqlite3.2.1.12.nupkg"
+  },
+  {
+    "id": "SQLitePCLRaw.provider.e_sqlite3",
+    "version": "2.1.12",
+    "source": "https://api.nuget.org/v3-flatcontainer/sqlitepclraw.provider.e_sqlite3/2.1.12/sqlitepclraw.provider.e_sqlite3.2.1.12.nupkg",
+    "sha256": "df2b3271992e5d719186c4671e3cf4f8658097c154cbcd41494ab594c5997595",
+    "licenseType": "expression",
+    "license": "Apache-2.0",
+    "localArchive": ".local/nuget/packages/sqlitepclraw.provider.e_sqlite3/2.1.12/sqlitepclraw.provider.e_sqlite3.2.1.12.nupkg"
+  },
+  {
+    "id": "System.CodeDom",
+    "version": "6.0.0",
+    "source": "https://api.nuget.org/v3-flatcontainer/system.codedom/6.0.0/system.codedom.6.0.0.nupkg",
+    "sha256": "b8f7ad5056721dfc6349cbb9c786a08e4f692216c292de6b1b80318f6e67a5c4",
+    "licenseType": "expression",
+    "license": "MIT",
+    "localArchive": ".local/nuget/packages/system.codedom/6.0.0/system.codedom.6.0.0.nupkg"
+  },
+  {
+    "id": "System.Composition",
+    "version": "9.0.0",
+    "source": "https://api.nuget.org/v3-flatcontainer/system.composition/9.0.0/system.composition.9.0.0.nupkg",
+    "sha256": "15e84e910daed69f26434ff09f7719fb6e078e14cb75c93c55961603509c81b3",
+    "licenseType": "expression",
+    "license": "MIT",
+    "localArchive": ".local/nuget/packages/system.composition/9.0.0/system.composition.9.0.0.nupkg"
+  },
+  {
+    "id": "System.Composition.AttributedModel",
+    "version": "9.0.0",
+    "source": "https://api.nuget.org/v3-flatcontainer/system.composition.attributedmodel/9.0.0/system.composition.attributedmodel.9.0.0.nupkg",
+    "sha256": "6bbcbb1face3fa499892594d1c0e34d83a157d8f486aa0b73a8cacf15ce5db83",
+    "licenseType": "expression",
+    "license": "MIT",
+    "localArchive": ".local/nuget/packages/system.composition.attributedmodel/9.0.0/system.composition.attributedmodel.9.0.0.nupkg"
+  },
+  {
+    "id": "System.Composition.Convention",
+    "version": "9.0.0",
+    "source": "https://api.nuget.org/v3-flatcontainer/system.composition.convention/9.0.0/system.composition.convention.9.0.0.nupkg",
+    "sha256": "b70e2f13925143ad2e6d36416f1a0c3e1b63390082dd7a031541fb3473bba3c5",
+    "licenseType": "expression",
+    "license": "MIT",
+    "localArchive": ".local/nuget/packages/system.composition.convention/9.0.0/system.composition.convention.9.0.0.nupkg"
+  },
+  {
+    "id": "System.Composition.Hosting",
+    "version": "9.0.0",
+    "source": "https://api.nuget.org/v3-flatcontainer/system.composition.hosting/9.0.0/system.composition.hosting.9.0.0.nupkg",
+    "sha256": "a0ec54f833c411f302b8d2e05bac12919a74258e6062de381493675adfbdebbb",
+    "licenseType": "expression",
+    "license": "MIT",
+    "localArchive": ".local/nuget/packages/system.composition.hosting/9.0.0/system.composition.hosting.9.0.0.nupkg"
+  },
+  {
+    "id": "System.Composition.Runtime",
+    "version": "9.0.0",
+    "source": "https://api.nuget.org/v3-flatcontainer/system.composition.runtime/9.0.0/system.composition.runtime.9.0.0.nupkg",
+    "sha256": "03221ef9d8b54eac1405b489fec27c43cb73b274cdf9505d270e0af31673e37b",
+    "licenseType": "expression",
+    "license": "MIT",
+    "localArchive": ".local/nuget/packages/system.composition.runtime/9.0.0/system.composition.runtime.9.0.0.nupkg"
+  },
+  {
+    "id": "System.Composition.TypedParts",
+    "version": "9.0.0",
+    "source": "https://api.nuget.org/v3-flatcontainer/system.composition.typedparts/9.0.0/system.composition.typedparts.9.0.0.nupkg",
+    "sha256": "1797e94d4b3746bef23ff372233afe5e7e4d7535d7a7caeb8c19c5f540415288",
+    "licenseType": "expression",
+    "license": "MIT",
+    "localArchive": ".local/nuget/packages/system.composition.typedparts/9.0.0/system.composition.typedparts.9.0.0.nupkg"
+  },
+  {
+    "id": "xunit",
+    "version": "2.9.3",
+    "source": "https://api.nuget.org/v3-flatcontainer/xunit/2.9.3/xunit.2.9.3.nupkg",
+    "sha256": "04fae949b8e5201ecfa07fa8702baca8c0eb3198114194b3793789cc72bf23d7",
+    "licenseType": "expression",
+    "license": "Apache-2.0",
+    "localArchive": ".local/nuget/packages/xunit/2.9.3/xunit.2.9.3.nupkg"
+  },
+  {
+    "id": "xunit.abstractions",
+    "version": "2.0.3",
+    "source": "https://api.nuget.org/v3-flatcontainer/xunit.abstractions/2.0.3/xunit.abstractions.2.0.3.nupkg",
+    "sha256": "d03d72fc2df8880448f7a81bddb00e1bcb5c18f323c7e7cc69b4cfa727469403",
+    "licenseType": "legacy-url",
+    "license": "https://raw.githubusercontent.com/xunit/xunit/master/license.txt",
+    "localArchive": ".local/nuget/packages/xunit.abstractions/2.0.3/xunit.abstractions.2.0.3.nupkg"
+  },
+  {
+    "id": "xunit.analyzers",
+    "version": "1.18.0",
+    "source": "https://api.nuget.org/v3-flatcontainer/xunit.analyzers/1.18.0/xunit.analyzers.1.18.0.nupkg",
+    "sha256": "0ce81a98b9df8bd51ae480e6dc9566f4c68e15b4926e6ab997c8f634f3b7a9dd",
+    "licenseType": "expression",
+    "license": "Apache-2.0",
+    "localArchive": ".local/nuget/packages/xunit.analyzers/1.18.0/xunit.analyzers.1.18.0.nupkg"
+  },
+  {
+    "id": "xunit.assert",
+    "version": "2.9.3",
+    "source": "https://api.nuget.org/v3-flatcontainer/xunit.assert/2.9.3/xunit.assert.2.9.3.nupkg",
+    "sha256": "bc760e75ef1b775d293a6afb89301836d3e5a87cec265e31dedd430ee61d0c20",
+    "licenseType": "expression",
+    "license": "Apache-2.0",
+    "localArchive": ".local/nuget/packages/xunit.assert/2.9.3/xunit.assert.2.9.3.nupkg"
+  },
+  {
+    "id": "xunit.core",
+    "version": "2.9.3",
+    "source": "https://api.nuget.org/v3-flatcontainer/xunit.core/2.9.3/xunit.core.2.9.3.nupkg",
+    "sha256": "aa4550f09c3f2d95a6c62ae43cec22af2edbbd99f722e691ceefeca761fc6a7c",
+    "licenseType": "expression",
+    "license": "Apache-2.0",
+    "localArchive": ".local/nuget/packages/xunit.core/2.9.3/xunit.core.2.9.3.nupkg"
+  },
+  {
+    "id": "xunit.extensibility.core",
+    "version": "2.9.3",
+    "source": "https://api.nuget.org/v3-flatcontainer/xunit.extensibility.core/2.9.3/xunit.extensibility.core.2.9.3.nupkg",
+    "sha256": "99ca555fe9b447b1747aff426819db6a2f60b6ee0655caa28c4b91a9ef3d0f48",
+    "licenseType": "expression",
+    "license": "Apache-2.0",
+    "localArchive": ".local/nuget/packages/xunit.extensibility.core/2.9.3/xunit.extensibility.core.2.9.3.nupkg"
+  },
+  {
+    "id": "xunit.extensibility.execution",
+    "version": "2.9.3",
+    "source": "https://api.nuget.org/v3-flatcontainer/xunit.extensibility.execution/2.9.3/xunit.extensibility.execution.2.9.3.nupkg",
+    "sha256": "dabc4cb360ede1c01c98e14cc0fe587774693f40679a22fc71794acac5d8d23c",
+    "licenseType": "expression",
+    "license": "Apache-2.0",
+    "localArchive": ".local/nuget/packages/xunit.extensibility.execution/2.9.3/xunit.extensibility.execution.2.9.3.nupkg"
+  },
+  {
+    "id": "xunit.runner.visualstudio",
+    "version": "3.1.5",
+    "source": "https://api.nuget.org/v3-flatcontainer/xunit.runner.visualstudio/3.1.5/xunit.runner.visualstudio.3.1.5.nupkg",
+    "sha256": "3b9eb9efcf3840695db33b045901420d14d7562141999e06182fb8894faeb124",
+    "licenseType": "expression",
+    "license": "Apache-2.0",
+    "localArchive": ".local/nuget/packages/xunit.runner.visualstudio/3.1.5/xunit.runner.visualstudio.3.1.5.nupkg"
+  }
+]

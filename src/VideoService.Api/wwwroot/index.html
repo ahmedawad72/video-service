@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Video Service - Core Test Client</title>
+  <style>
+    :root { color-scheme: dark; font-family: system-ui, sans-serif; background: #101820; color: #e7edf3; }
+    * { box-sizing: border-box; }
+    body { max-width: 1120px; margin: 32px auto; padding: 0 18px 42px; }
+    h1 { font-size: 1.8rem; margin-bottom: 6px; }
+    h2 { margin-top: 0; font-size: 1.2rem; }
+    p, small { color: #b6c7d2; line-height: 1.7; }
+    section { background: #192631; border: 1px solid #334653; border-radius: 14px; padding: 20px; margin: 18px 0; }
+    label { display: block; margin: 12px 0 6px; }
+    input, select, button { font: inherit; padding: 9px 11px; border: 1px solid #526975; border-radius: 7px; }
+    input, select { background: #101820; color: #e7edf3; max-width: 100%; }
+    input[type="text"] { width: min(100%, 550px); }
+    input[type="file"] { width: min(100%, 550px); }
+    input[type="number"] { width: 84px; }
+    button { background: #6ee7c0; color: #10251f; cursor: pointer; margin: 7px 4px; }
+    button.secondary { background: #253b4b; color: #e7edf3; }
+    button.danger { background: #f4a7a7; color: #321a1a; }
+    button:disabled { opacity: .48; cursor: not-allowed; }
+    button:focus-visible, input:focus-visible, select:focus-visible { outline: 2px solid #6ee7c0; outline-offset: 2px; }
+    .row { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+    .row label { margin: 0 8px; }
+    .state { color: #6ee7c0; font-weight: 650; min-height: 1.5em; }
+    .error { color: #ffb2a8; }
+    .muted { color: #b6c7d2; }
+    .ltr, pre, code { direction: ltr; unicode-bidi: isolate; text-align: left; }
+    pre { white-space: pre-wrap; overflow-wrap: anywhere; background: #101820; padding: 13px; border-radius: 7px; max-height: 320px; overflow: auto; }
+    video { width: 100%; max-height: 520px; background: #000; border-radius: 8px; }
+    table { width: 100%; border-collapse: collapse; margin: 12px 0; }
+    th, td { text-align: right; padding: 10px 8px; border-bottom: 1px solid #334653; }
+    th { color: #b6c7d2; }
+    td button { margin: 0; }
+    .table-wrap { overflow-x: auto; }
+    .id-cell { font: .85rem ui-monospace, monospace; direction: ltr; text-align: left; white-space: nowrap; }
+    @media (max-width: 650px) { body { padding: 0 12px 28px; } section { padding: 15px; } .id-cell { white-space: normal; } }
+  </style>
+</head>
+<body>
+  <h1>Video Service <span dir="ltr">/ Core Test Client</span></h1>
+  <p>واجهة اختبار محلية لمسار <span dir="ltr">Create → Upload → Process → Playback</span> وإدارة دورة حياة الفيديو. لا توجد حسابات أو صلاحيات مشاهدة في هذا الـ Core.</p>
+
+  <section aria-labelledby="create-heading">
+    <h2 id="create-heading">إنشاء ورفع فيديو</h2>
+    <form id="upload-form">
+      <label for="title">عنوان الفيديو</label>
+      <input id="title" type="text" required maxlength="200" value="Core playback test">
+      <label for="file">ملف MP4: فيديو H.264 SDR وصوت AAC اختياري</label>
+      <input id="file" type="file" accept="video/mp4" required>
+      <label for="idempotency-key">Idempotency-Key لعملية Create الحالية</label>
+      <div class="row">
+        <input id="idempotency-key" class="ltr" type="text" readonly aria-describedby="key-help">
+        <button id="new-key" class="secondary" type="button">عملية Create جديدة</button>
+      </div>
+      <small id="key-help">يُعاد استخدام المفتاح عند تكرار نفس الطلب؛ يتغير بعد قبول الـ Upload أو عند بدء عملية جديدة.</small><br>
+      <button id="upload" type="submit">Create + Upload</button>
+    </form>
+    <p id="create-message" class="state" role="status" aria-live="polite"></p>
+  </section>
+
+  <section aria-labelledby="library-heading">
+    <h2 id="library-heading">الفيديوهات المسجلة</h2>
+    <div class="row">
+      <label for="list-state">State</label>
+      <select id="list-state">
+        <option value="">All</option>
+        <option value="Created">Created</option>
+        <option value="Uploading">Uploading</option>
+        <option value="Queued">Queued</option>
+        <option value="Processing">Processing</option>
+        <option value="Ready">Ready</option>
+        <option value="Failed">Failed</option>
+        <option value="Deleting">Deleting</option>
+        <option value="Deleted">Deleted</option>
+      </select>
+      <label for="list-limit">Page size</label>
+      <input id="list-limit" type="number" min="1" max="100" value="20">
+      <button id="refresh-list" class="secondary" type="button">تحديث القائمة</button>
+    </div>
+    <p id="list-message" role="status" aria-live="polite"></p>
+    <div class="table-wrap"><table>
+      <thead><tr><th>العنوان</th><th>State</th><th>Created UTC</th><th>Video ID</th><th></th></tr></thead>
+      <tbody id="video-list"></tbody>
+    </table></div>
+    <div class="row">
+      <button id="previous-page" class="secondary" type="button" disabled>السابق</button>
+      <span id="page-number">صفحة 1</span>
+      <button id="next-page" class="secondary" type="button" disabled>التالي</button>
+    </div>
+  </section>
+
+  <section aria-labelledby="status-heading">
+    <h2 id="status-heading">حالة فيديو محدد</h2>
+    <div class="row">
+      <input id="video-id" class="ltr" type="text" placeholder="Video ID" aria-label="Video ID">
+      <button id="load" class="secondary" type="button">فتح</button>
+      <button id="refresh-status" class="secondary" type="button" disabled>تحديث الحالة</button>
+      <button id="retry" type="button" disabled>Retry</button>
+      <button id="delete" class="danger" type="button" disabled>Delete</button>
+    </div>
+    <p id="state" class="state" role="status" aria-live="polite">اختر فيديو من القائمة أو أدخل Video ID.</p>
+    <pre id="status" aria-label="Status JSON"></pre>
+  </section>
+
+  <section aria-labelledby="playback-heading">
+    <h2 id="playback-heading">HLS Playback</h2>
+    <div class="row">
+      <label for="quality">Quality</label>
+      <select id="quality" disabled><option value="-1">Auto</option></select>
+      <button id="seek-start" class="secondary" type="button" disabled>Seek start</button>
+      <button id="seek-middle" class="secondary" type="button" disabled>Seek middle</button>
+      <button id="seek-end" class="secondary" type="button" disabled>Seek near end</button>
+    </div>
+    <p id="quality-state" role="status"></p>
+    <video id="player" controls playsinline preload="metadata"></video>
+    <p id="playback-state" role="status" aria-live="polite">التشغيل متاح بعد أن تصبح الحالة Ready.</p>
+    <small>Auto يعتمد على hls.js حيث يدعمه المتصفح، ويمكن اختيار جودة يدويًا. المتصفح الذي يدعم HLS مباشرة يتحكم في الجودة بنفسه.</small>
+  </section>
+
+  <section aria-labelledby="health-heading">
+    <h2 id="health-heading">Local health</h2>
+    <button id="check-health" class="secondary" type="button">فحص API</button>
+    <p id="health-state" role="status" aria-live="polite">لم يُجرَ الفحص بعد.</p>
+    <small>هذه المسارات تخص API. الـ Worker المستقل ليس له HTTP listener في هذا المشروع.</small>
+  </section>
+
+  <script src="/vendor/hls-1.6.15.min.js"></script>
+  <script src="/client.js"></script>
+</body>
+</html>

@@ -1,0 +1,9 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+  <ItemGroup>
+    <Content Update="wwwroot/**/*" CopyToOutputDirectory="PreserveNewest" />
+    <InternalsVisibleTo Include="M4Harness" />
+    <ProjectReference Include="../VideoService.Infrastructure/VideoService.Infrastructure.csproj" />
+    <ProjectReference Include="../VideoService.Application/VideoService.Application.csproj" />
+    <PackageReference Include="Microsoft.EntityFrameworkCore.Design" Version="10.0.12" PrivateAssets="all" />
+  </ItemGroup>
+</Project>

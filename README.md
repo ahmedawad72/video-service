@@ -1,40 +1,76 @@
 # Video Service
 
-**From a graduation project to a focused study of reliable video processing.**
+**Reliable video processing, from durable jobs to validated playback.**
 
-Video Service is a standalone ASP.NET Core and FFmpeg system that accepts a video, processes it in the background, validates the resulting HLS output, and exposes playback only after the output is ready. It grew out of **[ArabTube](https://github.com/ahmedawad72/ArabTube)**, my B.Sc. graduation project: a video platform with content moderation. Building ArabTube made the media pipeline's failure cases and publication timing especially interesting to me. I developed this separate service to examine those engineering problems in depth, using its own database, storage, and synthetic test videos.
+*Ongoing independent engineering project · ASP.NET Core · FFmpeg · SQLite · HLS*
 
-## The engineering questions
+Video Service explores a precise systems problem: **how should a background media pipeline decide that an output is safe to publish, and recover when execution is interrupted?**
 
-| Question | Approach in this project |
-| --- | --- |
-| What does *ready to play* actually mean? | Transcoding writes to an attempt-specific area. The service checks playlists and segments, then commits the published attempt to the database. A partially generated master playlist is never enough to mark a video `Ready`. |
-| What happens if processing stops mid-job? | SQLite-backed jobs, leases, attempt records, recovery, and bounded retries preserve work across Worker restarts. |
-| How much does validation cost? | The evaluation scripts measure upload, queueing, probing, transcoding, validation, and publication separately so the correctness cost can be studied. |
+The service accepts a video, persists processing work, generates HLS renditions, validates the output, and commits the attempt selected for playback. Its design connects three sources of state: the database, the filesystem, and the lifetime of the Worker executing the job.
 
-The central invariant is simple: **a playback URL must resolve only to an output that has passed validation and has been selected as the published attempt.**
+I developed it as a standalone extension of **[ArabTube](https://github.com/ahmedawad72/ArabTube)**, my B.Sc. graduation project. ArabTube introduced me to video delivery; this project gives me a focused environment for investigating job ownership, failure recovery, media validation, and publication consistency. It uses its own database, storage, and synthetic test media.
 
-## System at a glance
+## The central design contract
 
-```mermaid
-flowchart TD
-    A["API: create and stream upload"] --> D[("SQLite: videos and jobs")]
-    D --> W["Background Worker"]
-    W --> F["FFmpeg: probe and transcode"]
-    F --> V["Validate HLS output"]
-    V --> P["Publish attempt for playback"]
+> A playback request should resolve only to validated output belonging to the attempt selected as published in the database.
+
+That contract shapes the processing lifecycle:
+
+```text
+Persist work → Claim a job → Probe source → Transcode → Validate → Commit publication → Serve playback
 ```
 
-- **API:** Controllers for create, upload, status, list, retry, delete, and published media delivery. Create optionally accepts `Idempotency-Key`.
-- **Processing:** A hosted Worker or an independent Worker process claims persistent jobs and writes H.264/AAC HLS renditions. The rendition policy avoids upscaling small sources.
-- **Storage:** EF Core with a dedicated SQLite database, plus service-owned local directories for sources, work, and published outputs. Client filenames never determine storage paths.
-- **Test client:** A standalone browser page for upload, status, and HLS playback; it is separate from ArabTube.
+Each execution has an isolated attempt and output location. Database updates check the current lease and ownership. Validation precedes publication, and the database records which attempt is eligible for playback.
 
-The solution separates `VideoService.Api`, `VideoService.Application`, `VideoService.Core`, `VideoService.Infrastructure`, and `VideoService.Worker`. Its main stack is **.NET 10, C#, ASP.NET Core, EF Core, SQLite, FFmpeg/ffprobe, HLS, xUnit, and JavaScript**.
+## What is implemented
 
-## Reproduce locally
+| Area | Current implementation | Engineering purpose |
+| --- | --- | --- |
+| Upload and lifecycle API | Create, upload, status, list, retry, delete, and published-media delivery; optional idempotency keys on create | Make the processing lifecycle explicit to clients |
+| Durable processing | SQLite-backed jobs, conditional claims, renewable leases, attempt records, and bounded retries with backoff | Preserve work across Worker interruption and control retry behavior |
+| Ownership checks | Lease-token and state predicates on processing updates and publication | Prevent a stale attempt from changing a newer owner's state |
+| Media pipeline | FFmpeg/ffprobe, H.264 video and AAC audio when present, HLS renditions selected from source dimensions | Produce bounded outputs while avoiding intentional upscaling |
+| Output validation | Playlist and segment checks, rendition alignment, segment keyframe/dimension checks, stream inspection, and decode validation | Establish concrete conditions for playback readiness |
+| Publication | Transactional update of the job, video, attempt, and rendition records | Select a consistent published attempt at the database boundary |
+| Recovery and cleanup | Expired-lease recovery, failed-attempt handling, and cleanup maintenance | Handle interrupted work and outputs that never became published |
+| Execution modes | Processing hosted with the API or in a separate Worker process | Separate the HTTP interface from background execution when needed |
+| Inspection and evaluation | Browser upload/status/HLS client, integration tests, synthetic-media scripts, and processing-stage timings | Make behavior observable and experiments repeatable locally |
 
-Requirements: Windows, PowerShell 7, and .NET SDK `10.0.401` (pinned in `global.json`). Run from the repository root. The setup script prepares service-local dependencies and FFmpeg, applies SQLite migrations, and generates synthetic fixtures.
+## Engineering decisions worth examining
+
+### 1. Job ownership is checked where state changes
+
+A Worker reads a candidate and then attempts a conditional claim in a transaction. Subsequent writes include ownership predicates rather than relying on an earlier in-memory check. After a lease expires and work is reclaimed, the old attempt must no longer be able to publish or overwrite the current owner's state.
+
+See [job claims and publication transactions](src/VideoService.Infrastructure/Persistence/Stores/JobStore.cs), [expired-lease recovery](src/VideoService.Infrastructure/Persistence/Recovery/JobRecovery.cs), and [recovery and stale-owner tests](tests/VideoService.IntegrationTests/M3Tests.cs).
+
+### 2. Publication has an explicit database boundary
+
+FFmpeg runs outside long-lived database transactions. The pipeline writes attempt-specific output, validates it, moves the validated files, and then commits the database publication record. The filesystem and SQLite do not share a transaction: if the database commit fails, files can remain on disk while playback stays blocked. Recovery and cleanup handle that unpublished output.
+
+This failure window is exercised by a [publication rollback test](tests/VideoService.IntegrationTests/M3PublicationTests.cs) that injects a database failure and checks the publication pointer, rendition records, playback rejection, and later cleanup.
+
+### 3. Validation is part of the processing budget
+
+The validator checks the generated media before the attempt becomes published. Segment probes use bounded concurrency, and processing has an overall timeout budget. The pipeline records probing, transcoding, validation, and publication timings, making validation overhead a measurable design choice.
+
+See the [pipeline coordinator](src/VideoService.Application/Processing/ProcessVideoJob.cs), [HLS validator](src/VideoService.Infrastructure/Media/HlsOutputValidator.cs), and [rendition policy](src/VideoService.Core/Policies/MediaPolicy.cs).
+
+## Architecture
+
+| Project | Responsibility |
+| --- | --- |
+| `VideoService.Api` | HTTP contracts, request handling, browser test client, and media delivery |
+| `VideoService.Application` | Use cases and pipeline orchestration behind interfaces |
+| `VideoService.Core` | Lifecycle states, entities, rendition policy, and processing limits |
+| `VideoService.Infrastructure` | EF Core/SQLite persistence, FFmpeg integration, local storage, recovery, and hosting |
+| `VideoService.Worker` | Independent background-processing entry point |
+
+**Stack:** .NET 10, C#, ASP.NET Core, EF Core, SQLite, FFmpeg/ffprobe, HLS, xUnit, and JavaScript.
+
+## Run locally
+
+Requirements: **Windows, PowerShell 7, and .NET SDK `10.0.401`**, as pinned in [`global.json`](global.json). Run from the repository root:
 
 ```powershell
 ./tools/Setup-M0.ps1
@@ -42,9 +78,13 @@ Requirements: Windows, PowerShell 7, and .NET SDK `10.0.401` (pinned in `global.
 dotnet run --project ./src/VideoService.Api --no-restore
 ```
 
-Open `http://127.0.0.1:5187/` for the test page. The default API hosts processing locally. To use the separate Worker, configure `VIDEO_SERVICE_WORKER_MODE=external` for the API and start `src/VideoService.Worker` with the same service root and database.
+The setup script prepares service-local dependencies and FFmpeg, applies SQLite migrations, and generates synthetic fixtures. Open **`http://127.0.0.1:5187/`** for the browser test client.
 
-## Evaluation
+The API hosts processing by default. For a separate Worker, set `VIDEO_SERVICE_WORKER_MODE=external` for the API and run `src/VideoService.Worker` with the same service root and database.
+
+## Evaluate behavior
+
+The repository includes tests and local evaluation tooling for lifecycle behavior, interruption/recovery, publication, and synthetic media:
 
 ```powershell
 ./tools/Test-M4.ps1 -Mode tests
@@ -52,13 +92,31 @@ Open `http://127.0.0.1:5187/` for the test page. The default API hosts processin
 ./tools/Test-M4.ps1 -Mode benchmark
 ```
 
-The local M4 evaluation recorded **78 passing xUnit tests**, including lifecycle, recovery, and publication behavior. Synthetic-media runs checked HLS output and A/V sync. In one local 1080p, 30-second scenario (three runs), the reported median time from upload completion to `Ready` was **11.31 s**; validation took **3.78 s**. These are observations from one machine and configuration, not production throughput claims. The scripts can produce new measurements; raw local artifacts, environment details, databases, and generated videos are excluded from this repository.
+The [evaluation harness](tools/M4Harness/EvaluationTests.cs) writes a test report with passed, failed, and skipped cases. Its in-process runner excludes the separate TCP process tests; inspect the report's `requiresTcp` entries when assessing coverage. The scripts also support integration and release evaluation modes; see [`Test-M4.ps1`](tools/Test-M4.ps1).
 
-## Scope and next questions
+For performance experiments, report source dimensions and duration, rendition selection, hardware, concurrency, repeated-run distributions, and per-stage timings. Raw local evaluation artifacts, databases, generated media, and environment details are excluded from this repository. The current public repository provides the implementation and evaluation tooling; it does not include a complete archived benchmark dataset or establish production throughput.
 
-This is a local core implementation, not a publicly deployed service. Browser network-throttling acceptance and broader playback checks remain open. I am also interested in measuring how validation depth, parallel Workers, segment format, and codec choices affect reliability and processing time.
+## Current status and roadmap
+
+**The local processing core is implemented; development and validation are ongoing.** The current scope uses SQLite and service-owned local storage. A separate Worker process is available, while distributed deployment and multi-Worker scaling remain areas for evaluation. The service has no public production deployment.
+
+### Next validation milestones
+
+- [ ] Complete browser playback acceptance under network throttling and broaden browser/playback coverage.
+- [ ] Publish a compact, reproducible evaluation report with environment details, test outcomes, and representative synthetic-media results.
+- [ ] Expand failure-injection experiments around Worker termination, lease expiry, publication failure, and cleanup; document observed recovery behavior.
+- [ ] Evaluate multiple Workers sharing the supported storage/database setup, measuring contention, claim behavior, queueing, and recovery before making scaling claims.
+
+### Planned experimental directions
+
+- [ ] Compare validation depth and concurrency against time-to-ready, resource use, and the failures each configuration detects.
+- [ ] Study how segment duration, segment format, and codec choices affect processing cost and playback behavior.
+- [ ] Use those measurements to guide future storage, scheduling, and deployment decisions.
+
+These are future milestones and proposed experiments. Their results will be documented as the work progresses.
 
 ## Author
 
-**Ahmed Awad** - Computer Science graduate and backend software engineer. ArabTube introduced me to video systems; this project is my deeper exploration of durable jobs, state transitions, and safe media publication.
+**Ahmed Awad** — Computer Science graduate and backend software engineer.
 
+This project brings together my interests in dependable software, database consistency, asynchronous processing, and experimental evaluation. My goal is to make the reliability decisions in a media pipeline explicit, inspectable, and testable.

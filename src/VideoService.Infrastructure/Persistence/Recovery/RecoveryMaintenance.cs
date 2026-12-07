@@ -5,7 +5,6 @@ using Microsoft.Extensions.Logging;
 using VideoService.Core;
 namespace VideoService.Infrastructure.Persistence.Recovery;
 
-// Cleanup ?reconciliation ??????? ??? ???? ??????? ?? ????? ?? ????? ??? in-memory queue.
 public sealed class RecoveryMaintenance(JobRecovery jobs, UploadRecovery uploads, CleanupJobs cleanup,
     ServiceDbContext db, OwnedMediaCleanup storage, ILogger<RecoveryMaintenance> logger) : IRecoveryMaintenance
 {
@@ -17,7 +16,7 @@ public sealed class RecoveryMaintenance(JobRecovery jobs, UploadRecovery uploads
         { logger.LogWarning(error, "Abandoned upload cleanup deferred"); }
         await cleanup.RunAsync(token);
         var cutoff = DateTimeOffset.UtcNow.AddHours(-24).ToUnixTimeMilliseconds();
-        // ??????? ??? ????? ??????? ????? ??? ???? ?????? ??? ??? ????? ?????? ?? Database.
+        // Preserve the failed record and its error while reclaiming sources that cannot be retried.
         var failedSources = await db.Videos.AsNoTracking()
             .Where(video => video.State == VideoState.Failed && video.SourceStorageKey != null &&
                 video.UpdatedAtUnixMs < cutoff && db.Jobs.Any(job => job.VideoId == video.Id &&

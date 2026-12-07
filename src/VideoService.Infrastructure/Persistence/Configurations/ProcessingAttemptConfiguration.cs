@@ -4,7 +4,6 @@ using VideoService.Core;
 
 namespace VideoService.Infrastructure.Persistence.Configurations;
 
-// قيود الجدول تدعم قواعد التطبيق حتى عند تنافس أكثر من writer.
 internal sealed class ProcessingAttemptConfiguration : IEntityTypeConfiguration<ProcessingAttempt>
 {
     public void Configure(EntityTypeBuilder<ProcessingAttempt> entity)

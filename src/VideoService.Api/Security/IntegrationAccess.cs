@@ -37,7 +37,6 @@ public sealed class IntegrationAccess
         if (options is null) return (VideoRoutes.MasterPlaylist(videoId), null);
         var expires = clock.GetUtcNow().AddSeconds(options.PlaybackLifetimeSeconds).ToUnixTimeSeconds();
         var expiry = expires.ToString(CultureInfo.InvariantCulture);
-        // الـToken موجود في مسار الـMaster، فالروابط النسبية تحمل نفس الصلاحية للـVariants والـSegments.
         return (VideoRoutes.MasterPlaylist(videoId, $"{expiry}.{Sign(videoId, expiry)}"),
             DateTimeOffset.FromUnixTimeSeconds(expires));
     }

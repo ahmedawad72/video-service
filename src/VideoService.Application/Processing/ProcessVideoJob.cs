@@ -5,7 +5,6 @@ using VideoService.Application.Abstractions;
 using VideoService.Core;
 
 namespace VideoService.Application.Processing;
-// ينسق خطوات المعالجة عبر Interfaces؛ لا يعرف EF أو absolute paths أو HostedService.
 public sealed class ProcessVideoJob(IJobStore store, ISourceProbe probe, IHlsEncoder encoder, IHlsOutputValidator validator, IProcessingStorage storage, ILogger<ProcessVideoJob> logger,
     IJobHeartbeat? heartbeat = null, MediaWorkLimits? limits = null)
 {
@@ -50,7 +49,6 @@ public sealed class ProcessVideoJob(IJobStore store, ISourceProbe probe, IHlsEnc
         }
         finally
         {
-            // نلغي أي شغل مستمر وننتظره قبل إغلاق الـScope، مع الاحتفاظ بسبب الفشل الأول.
             budget.Cancel();
             await ObserveDuringCleanupAsync(pipeline);
             if (renewal is not null) await ObserveDuringCleanupAsync(renewal);
@@ -89,7 +87,6 @@ public sealed class ProcessVideoJob(IJobStore store, ISourceProbe probe, IHlsEnc
         var published = await store.CommitValidatedHlsPublicationAsync(job, source, outputs, JsonSerializer.Serialize(timings, MetricsJson), token);
 
         if (!published) throw new MediaFailure("job_ownership_lost");
-        // القياس في الـLog يشمل تأكيد الـDB commit. القياس المحفوظ داخل المعاملة ينتهي قبله.
         var elapsedAfterCommit = watch.ElapsedMilliseconds;
         var completedTimings = timings with { PublishMs = elapsedAfterCommit - publishStart, ReadyProcessingMs = elapsedAfterCommit };
         logger.LogInformation("Processing completed; published={Published}; timings={Timings}", published,

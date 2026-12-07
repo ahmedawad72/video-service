@@ -7,26 +7,9 @@ using VideoService.Infrastructure.Media;
 
 namespace VideoService.Infrastructure.Persistence.Stores;
 
-/// <summary>
-/// Owns durable job claims, stage updates and conditional completion transactions.
-/// </summary>
-/// <remarks>
-/// Long-running FFmpeg work happens outside database transactions. Every later write must prove that
-/// the attempt still owns a Running, unexpired job. Publication atomically updates the job, video,
-/// attempt and renditions.
-/// </remarks>
 public sealed class JobStore(ServiceDbContext db, MediaWorkLimits? limits = null) : IJobStore
 {
-    // Lease مدتها 60s تتجدد كل 10s؛ انتهاء الملكية يسمح باسترداد المحاولة.
     public const long LeaseMilliseconds = 60 * 1000;
-    /// <summary>
-    /// Conditionally claims the next due Pending transcode job and creates its isolated processing attempt.
-    /// </summary>
-    /// <remarks>
-    /// Reading a candidate is not a claim. The transaction must win the conditional job update, move the
-    /// video from Queued to Processing and persist the attempt before returning an ownership token.
-    /// </remarks>
-    /// <returns>The committed claim, or null when there is no eligible job or another claimant wins.</returns>
     public async Task<ClaimedJob?> ClaimNextPendingTranscodeJobAsync(CancellationToken cancellationToken)
     {
         var now = DateTimeOffset.UtcNow.ToUnixTimeMilliseconds();
@@ -58,24 +41,9 @@ public sealed class JobStore(ServiceDbContext db, MediaWorkLimits? limits = null
         return new(candidate.Id, video.Id, attemptId, token, video.SourceStorageKey, outputPrefix);
     }
 
-    /// <summary>
-    /// Builds the database predicate that proves current ownership of a Running job.
-    /// </summary>
-    /// <remarks>
-    /// Matching job/video identifiers, the exact lease token and an unexpired lease are required. Callers
-    /// reuse this query inside their write predicates rather than trusting an earlier in-memory ownership
-    /// check.
-    /// </remarks>
     private IQueryable<ProcessingJob> QueryOwnedRunningJob(ClaimedJob job, long now) => db.Jobs.Where(x => x.Id == job.JobId &&
         x.VideoId == job.VideoId && x.Status == JobStatus.Running && x.LeaseToken == job.Token && x.LeaseExpiresAtUnixMs > now && db.Attempts.Any(a => a.Id == job.AttemptId && a.JobId == x.Id && a.CompletedAtUnixMs == null));
 
-    /// <summary>
-    /// Persists the source, rendition plan and encoder settings for the claimed attempt.
-    /// </summary>
-    /// <remarks>
-    /// The snapshot records the plan used for this execution. The update is conditional on current job
-    /// ownership and fails if the attempt has lost its lease.
-    /// </remarks>
     public async Task SaveProcessingPlanSnapshotAsync(ClaimedJob job, SourceInfo source, IReadOnlyList<RenditionSpec> renditions, CancellationToken token)
     {
         var now = DateTimeOffset.UtcNow.ToUnixTimeMilliseconds();
@@ -87,13 +55,6 @@ public sealed class JobStore(ServiceDbContext db, MediaWorkLimits? limits = null
         if (changed != 1) throw new MediaFailure("job_ownership_lost");
     }
 
-    /// <summary>
-    /// Updates the visible processing stage while the claimed job is still owned.
-    /// </summary>
-    /// <remarks>
-    /// The video must remain Processing, and the ownership predicate is evaluated in the update itself. A
-    /// zero-row update becomes job_ownership_lost.
-    /// </remarks>
     public async Task UpdateProcessingStageAsync(ClaimedJob job, ProcessingStage stage, CancellationToken cancellationToken)
     {
         var now = DateTimeOffset.UtcNow.ToUnixTimeMilliseconds();
@@ -104,21 +65,11 @@ public sealed class JobStore(ServiceDbContext db, MediaWorkLimits? limits = null
         if (changed != 1) throw new MediaFailure("job_ownership_lost");
     }
 
-    /// <summary>
-    /// Atomically marks a job successful and selects its validated attempt as the video's published output.
-    /// </summary>
-    /// <remarks>
-    /// The caller must finish validation and move the outputs before calling this method. If ownership or
-    /// video-state conditions fail, the transaction is not committed. Uncommitted early returns roll back
-    /// earlier changes in that transaction.
-    /// </remarks>
-    /// <returns>True only after the publication transaction commits; false when publication conditions are no longer satisfied.</returns>
     public async Task<bool> CommitValidatedHlsPublicationAsync(ClaimedJob job, SourceInfo source, IReadOnlyList<EncodedRendition> renditions,
         string metricsJson, CancellationToken cancellationToken)
     {
         var now = DateTimeOffset.UtcNow.ToUnixTimeMilliseconds();
         await using var transaction = await db.Database.BeginTransactionAsync(cancellationToken);
-        // نقفل حق النشر بالـLease قبل تعديل الفيديو. أي خروج قبل Commit يرجّع كل الكتابات.
         if (!await TryCompleteOwnedJobAsync(job, now, cancellationToken)) return false;
         if (!await TryPublishVideoAsync(job, source, now, cancellationToken)) return false;
 
@@ -155,13 +106,6 @@ public sealed class JobStore(ServiceDbContext db, MediaWorkLimits? limits = null
         return changed == 1;
     }
 
-    /// <summary>
-    /// Records the job, video and attempt failure together if the claim still owns the work.
-    /// </summary>
-    /// <remarks>
-    /// A stale attempt must not overwrite a newer owner's result. Retryable failures schedule bounded backoff; terminal failures do
-    /// not retry automatically. Output cleanup is a separate operation.
-    /// </remarks>
     public async Task MarkProcessingJobFailedAsync(ClaimedJob job, string code, CancellationToken cancellationToken)
     {
         var now = DateTimeOffset.UtcNow.ToUnixTimeMilliseconds();
@@ -184,7 +128,6 @@ public sealed class JobStore(ServiceDbContext db, MediaWorkLimits? limits = null
             .SetProperty(x => x.CompletedAtUnixMs, now), cancellationToken);
         await transaction.CommitAsync(cancellationToken);
     }
-    // تكوين البيانات منفصل عن Transaction التي تثبت حق التنفيذ.
     private static ProcessingAttempt CreateAttempt(ProcessingJob candidate, Guid attemptId, string outputPrefix, long now)
     {
         return new ProcessingAttempt

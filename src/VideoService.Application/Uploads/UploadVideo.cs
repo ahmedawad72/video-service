@@ -5,7 +5,6 @@ using VideoService.Core;
 
 namespace VideoService.Application.Uploads;
 
-// ينسق Upload دون معرفة EF Core أو Filesystem أو HTTP.
 public sealed class UploadVideo(IVideoStore videos, IUploadStore uploads, IUploadSourceStorage storage, ILogger<UploadVideo> logger,
     MediaWorkLimits? limits = null)
 {
@@ -19,7 +18,6 @@ public sealed class UploadVideo(IVideoStore videos, IUploadStore uploads, IUploa
         {
             var received = await storage.ReceiveAsync(input, declaredLength, reservation.Attempt, cancellationToken);
             storage.Promote(reservation.Attempt);
-            // بعد اكتمال الملف ننهي Transaction حتى لو انقطع العميل؛ الملفات وSQLite ليسا Transaction واحدة.
             await uploads.FinalizeAsync(reservation, received, CancellationToken.None);
         }
         catch
@@ -49,7 +47,6 @@ public sealed class UploadVideo(IVideoStore videos, IUploadStore uploads, IUploa
 
     private async Task RecoverAsync(UploadReservation reservation)
     {
-        // فشل حذف الملف لا يمنع محاولة تحرير الحجز، ولا يخفي سبب فشل الرفع الأصلي.
         try { storage.RemovePartial(reservation.Attempt); }
         catch (Exception error) { logger.LogWarning(error, "Partial upload cleanup failed: {UploadId}", reservation.Attempt.Id); }
         try { await uploads.AbandonAsync(reservation, CancellationToken.None); }

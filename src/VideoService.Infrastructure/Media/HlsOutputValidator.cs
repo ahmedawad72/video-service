@@ -75,7 +75,6 @@ public sealed class HlsOutputValidator(ServicePaths paths, MediaToolRunner runne
             segmentPaths[i] = segment;
         }
 
-        // كل Segment تتفحص منفصلة. الحد الثابت يمنع إنشاء Process لكل الـSegments في نفس اللحظة.
         await Parallel.ForEachAsync(segmentPaths, new ParallelOptions
         {
             MaxDegreeOfParallelism = Math.Min(MaxConcurrentSegmentProbes, Environment.ProcessorCount),

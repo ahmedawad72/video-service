@@ -9,7 +9,6 @@ public sealed class GetVideoPlayback(GetVideoStatus statuses, GetPublishedMedia 
         var status = await statuses.ExecuteAsync(id, cancellationToken);
         PlaybackAvailability.EnsureReady(status.State);
 
-        // نتحقق من الملف المنشور بعد قراءة الحالة. لو بدأ الحذف بين القراءتين، لا نصدر رابطًا جديدًا.
         await media.ExecuteAsync(id, "master.m3u8", cancellationToken);
         return status;
     }

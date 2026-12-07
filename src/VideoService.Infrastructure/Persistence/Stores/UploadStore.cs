@@ -6,7 +6,6 @@ using VideoService.Core;
 
 namespace VideoService.Infrastructure.Persistence.Stores;
 
-// حجز الرفع وإنهاؤه وتحريره Transactions قصيرة، مستقلة عن نقل الملفات.
 public sealed class UploadStore(ServiceDbContext db) : IUploadStore
 {
     public async Task ReserveAsync(Video existing, UploadReservation reservation, CancellationToken cancellationToken)
@@ -65,7 +64,6 @@ public sealed class UploadStore(ServiceDbContext db) : IUploadStore
 
     public async Task AbandonAsync(UploadReservation reservation, CancellationToken cancellationToken)
     {
-        // نمسح tracking بعد rollback حتى لا تُحفظ قيم provisional في محاولة الاسترداد.
         db.ChangeTracker.Clear();
         var attempt = reservation.Attempt;
         var now = DateTimeOffset.UtcNow.ToUnixTimeMilliseconds();

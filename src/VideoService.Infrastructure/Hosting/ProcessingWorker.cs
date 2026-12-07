@@ -44,7 +44,6 @@ public sealed class ProcessingWorker(IServiceScopeFactory scopes, WorkerPulseSto
 
     private async Task PublishPulseAsync(CancellationToken stoppingToken)
     {
-        // تظل إشارة liveness متجددة أثناء أي FFmpeg طويل، وهي منفصلة عن Lease الخاصة بالـJob.
         try
         {
             while (!stoppingToken.IsCancellationRequested)

@@ -16,7 +16,6 @@ public sealed class WorkerPulseStore(ServicePaths paths)
             var pulse = new WorkerPulse(DateTimeOffset.UtcNow, activity);
             await File.WriteAllTextAsync(temporary, JsonSerializer.Serialize(pulse), cancellationToken);
 
-            // الـAPI قد تقرأ من Process مختلفة. التبديل الذري يضمن قراءة سجل قديم أو جديد كامل.
             File.Move(temporary, target, overwrite: true);
         }
         finally

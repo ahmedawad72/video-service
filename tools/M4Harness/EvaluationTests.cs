@@ -22,7 +22,6 @@ internal static class EvaluationTests
         }), options);
         await ready.Task.WaitAsync(TimeSpan.FromSeconds(30));
 
-        // حالة منفصلة تختبر TCP الحقيقي وتظل ضمن مسار VSTest المعتاد.
         var skipped = discovered.Where(test => test.TestMethod.TestClass.Class.Name == typeof(M3ProcessTests).FullName).ToArray();
         var executed = discovered.Except(skipped).ToArray();
         if (executed.Length == 0) throw new InvalidOperationException("xUnit did not discover any cases.");

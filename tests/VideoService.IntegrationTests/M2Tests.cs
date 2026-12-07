@@ -82,7 +82,6 @@ public sealed class M2Tests
             var renditions = await db.Renditions.ToListAsync();
             Assert.NotEmpty(renditions);
             Assert.All(renditions, x => { Assert.True(x.Width <= source.Width && x.Height <= source.Height); Assert.Equal(0, x.Width % 2); Assert.Equal(0, x.Height % 2); });
-            // HLS validator فك كل rendition بالفعل؛ نفحص FPS الفعلي أيضاً.
             var probe = await runner.RunMediaToolAsync("ffprobe", ["-v", "error", "-protocol_whitelist", "file", "-select_streams", "v:0",
                 "-show_entries", "stream=r_frame_rate", "-of", "json", paths.ResolveRelative(renditions[0].PlaylistKey)], paths.Root, TimeSpan.FromSeconds(15), default);
             Assert.Contains("30/1", probe.StandardOutput);
@@ -124,7 +123,6 @@ public sealed class M2Tests
         var specs = MediaPolicy.SelectRenditionsForSource(source);
         await new HlsEncoder(paths, runner).EncodeHlsRenditionsAsync("fixture.mp4", "work", source, specs, default);
 
-        // نفس الاسم والـContainer صالحين، لكن Segment في منتصف الـRendition أبعادها من جودة تانية.
         File.Copy(paths.ResolveRelative("work/r480/segment_00001.ts"), paths.ResolveRelative("work/r720/segment_00001.ts"), overwrite: true);
         var error = await Assert.ThrowsAsync<MediaFailure>(() => new HlsOutputValidator(paths, runner)
             .ValidateHlsOutputsAndWriteMasterPlaylistAsync("work", "outputs", source, specs, default));

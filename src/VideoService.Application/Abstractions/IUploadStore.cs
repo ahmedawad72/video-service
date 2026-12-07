@@ -3,7 +3,6 @@ using VideoService.Core;
 
 namespace VideoService.Application.Abstractions;
 
-// كل عملية كتابة هنا Transaction قصيرة؛ لا تبقى مفتوحة أثناء استقبال Stream.
 public interface IUploadStore
 {
     Task ReserveAsync(Video existing, UploadReservation reservation, CancellationToken cancellationToken);

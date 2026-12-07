@@ -5,7 +5,6 @@ using VideoService.Application.Errors;
 using VideoService.Core;
 namespace VideoService.Application.Videos;
 
-// Cursor يثبت موضع آخر عنصر؛ لا نستخدم offset يتغير بإضافة عناصر جديدة.
 public sealed class ListVideos(IVideoListReader reader)
 {
     public async Task<VideoPage> ExecuteAsync(string? state, int limit, string? cursor, CancellationToken token)

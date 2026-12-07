@@ -15,7 +15,6 @@ internal static class EvaluationApi
 
     internal static async Task<int> RunAsync(string root, string fixtures)
     {
-        // نفس تسجيل الـControllers والـMiddleware المستخدمة في التطبيق، بدون فتح TCP listener.
         var assembly = typeof(VideosController).Assembly;
         var builder = WebApplication.CreateBuilder(new WebApplicationOptions
         {
@@ -102,7 +101,6 @@ internal static class EvaluationApi
 
         public async Task RunStartingCallbacksAsync()
         {
-            // CORS يضيف الـHeaders عند بدء الرد في Kestrel. الـHarness يشغّل نفس الـCallbacks قبل قراءة الرد.
             while (starting.TryPop(out var callback))
                 await callback.Callback(callback.State);
         }

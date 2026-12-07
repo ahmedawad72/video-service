@@ -3,7 +3,6 @@ using VideoService.Core;
 
 namespace VideoService.Infrastructure.Media;
 
-// يقرأ Playlist المُولّدة ويجمع الحدود الزمنية اللازمة لمقارنة الجودات.
 internal sealed record HlsVariantPlaylist(string[] Segments, double[] Durations, double DurationSeconds)
 {
     private const string DurationTag = "#EXTINF:";

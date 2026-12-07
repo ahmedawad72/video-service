@@ -4,7 +4,6 @@ using VideoService.Application.Errors;
 
 namespace VideoService.Application.Playback;
 
-// السماح بالوصول يعتمد على PublishedAttemptId، وليس مجرد وجود ملف على القرص.
 public sealed partial class GetPublishedMedia(IVideoStore videos, IPublishedMediaReader reader, IMediaAssetStorage storage)
 {
     public async Task<MediaAsset> ExecuteAsync(Guid id, string? asset, CancellationToken cancellationToken)

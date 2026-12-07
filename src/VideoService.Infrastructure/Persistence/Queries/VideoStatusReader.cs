@@ -8,7 +8,6 @@ using Microsoft.EntityFrameworkCore;
 
 namespace VideoService.Infrastructure.Persistence.Queries;
 
-// يجمع Read model من البيانات؛ API مسؤول عن URLs وشكل HTTP response.
 public sealed class VideoStatusReader(ServiceDbContext db) : IVideoStatusReader
 {
     public async Task<VideoStatus?> ReadAsync(Guid id, CancellationToken cancellationToken)

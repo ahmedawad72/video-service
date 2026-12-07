@@ -21,7 +21,6 @@ public sealed class UploadRecovery(ServiceDbContext db, OwnedMediaCleanup storag
                     .SetProperty(x => x.UpdatedAtUnixMs, now), token);
             await tx.CommitAsync(token);
         }
-        // بعد commit فقط؛ حتى لو فشل الحذف يظل Abandoned قابلاً لتنظيف لاحق.
         var abandoned = await db.Uploads.AsNoTracking().Where(x => x.State == UploadState.Abandoned && x.CleanedAtUnixMs == null).Take(50).ToListAsync(token);
         foreach (var upload in abandoned)
         {

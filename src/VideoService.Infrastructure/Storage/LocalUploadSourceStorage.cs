@@ -42,7 +42,6 @@ public sealed class LocalUploadSourceStorage(ServicePaths paths, MediaWorkLimits
 
         using var timeout = CancellationTokenSource.CreateLinkedTokenSource(cancellationToken);
         
-        // نحتفظ بدقيقة قبل انتهاء الـLease لنقل الملف وتثبيت نتيجة الرفع في الـDatabase.
         var remainingMs = attempt.LeaseExpiresAtUnixMs - DateTimeOffset.UtcNow.ToUnixTimeMilliseconds()
             - (long)UploadFinalizationMargin.TotalMilliseconds;
         timeout.CancelAfter(TimeSpan.FromMilliseconds(Math.Clamp(remainingMs, 0, workLimits.UploadTimeout.TotalMilliseconds)));

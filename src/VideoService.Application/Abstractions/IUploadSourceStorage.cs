@@ -3,7 +3,6 @@ using VideoService.Core;
 
 namespace VideoService.Application.Abstractions;
 
-// التخزين مسؤول عن أسماء الملفات والـHash؛ التطبيق لا يتعامل مع absolute paths.
 public interface IUploadSourceStorage
 {
     UploadAttempt CreateAttempt(Guid videoId);

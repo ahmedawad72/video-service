@@ -4,7 +4,6 @@ using VideoService.Core;
 using Microsoft.EntityFrameworkCore;
 namespace VideoService.Infrastructure.Persistence.Queries;
 // Verify attempt ownership and registered renditions before resolving a storage key.
-// يتحقق من ارتباط Attempt بالفيديو وبـSucceeded Job قبل إرجاع مفتاح الملف.
 public sealed class PublishedMediaReader(ServiceDbContext db) : IPublishedMediaReader
 {
     public async Task<string?> FindAssetKeyAsync(Guid videoId, Guid attemptId, string asset, CancellationToken cancellationToken)

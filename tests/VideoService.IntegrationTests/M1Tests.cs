@@ -326,7 +326,6 @@ public sealed class M1Tests
         var video = await catalog.CreateVideoAsync("Lost upload ownership", default);
         using var input = new ObservedReadStream([1, 2, 3], async () =>
         {
-            // كاتب مستقل يغيّر الملكية أثناء الاستقبال؛ لا توجد Transaction رفع مفتوحة تمنعه.
             await using var observer = OpenUploadObserver(paths);
             await observer.Videos.ExecuteUpdateAsync(s => s.SetProperty(x => x.Revision, x => x.Revision + 1));
         });
@@ -354,7 +353,6 @@ public sealed class M1Tests
         await using var owned = db;
         var catalog = new TestVideoOperations(db, paths);
         var video = await catalog.CreateVideoAsync("Failed finalization", default);
-        // نُفشل INSERT داخل قاعدة الاختبار فقط للتحقق من ذرية تثبيت المصدر والمحاولة والـ Job.
         await db.Database.ExecuteSqlRawAsync("""
             CREATE TRIGGER RejectUploadJob BEFORE INSERT ON ProcessingJobs
             BEGIN SELECT RAISE(ABORT, 'Synthetic job failure'); END;
@@ -375,7 +373,6 @@ public sealed class M1Tests
         Assert.Equal(0, attempt.BytesReceived);
         Assert.Empty(await db.Jobs.ToListAsync());
         Assert.False(File.Exists(paths.ResolveRelative(attempt.TemporaryKey)));
-        // المصدر المنقول يُحفظ للفحص؛ حذفه عند فشل Commit ليس جزءاً من مسار التعافي الحالي.
         Assert.True(File.Exists(paths.ResolveRelative(attempt.FinalSourceKey)));
     }
 

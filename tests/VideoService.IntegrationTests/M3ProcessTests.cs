@@ -25,7 +25,6 @@ public sealed class M3ProcessTests
             Directory.CreateDirectory(Path.GetDirectoryName(paths.ResolveRelative(key))!);
             File.Copy(original.ResolveRelative(key), paths.ResolveRelative(key));
         }
-        // لا ننهي أي host سابق؛ نرفض الاختبار إذا كان المنفذ مستخدماً.
         var reservation = new System.Net.Sockets.TcpListener(IPAddress.Loopback, 5187);
         try { reservation.Start(); } finally { reservation.Stop(); }
         var hosts = new List<(Process Process, Task<string> Out, Task<string> Err)>();
@@ -49,7 +48,6 @@ public sealed class M3ProcessTests
             var worker = Start("Worker");
             await Wait(async () => (await Status(id)).GetProperty("stage").GetString() == "Transcoding", 30);
             await Task.Delay(300);
-            // نقتل Worker وحده؛ Job Object يجب أن ينهي FFmpeg دون أن يقتله الـtest نيابةً عنه.
             worker.Kill(entireProcessTree: false);
             worker.WaitForExit();
             var killedLog = await hosts.Single(x => x.Process == worker).Out;
@@ -71,7 +69,6 @@ public sealed class M3ProcessTests
                 Assert.Null((await db.Videos.SingleAsync()).PublishedAttemptId);
             }
             using (var hidden = await http.GetAsync($"/media/{id}/master.m3u8")) Assert.Equal(HttpStatusCode.Conflict, hidden.StatusCode);
-            // ننتظر انتهاء الـ60s lease فعلياً، دون تعديل الساعة أوالسجلات لمحاكاة انتهاء المهلة.
             Start("Worker");
             await Wait(async () => (await Status(id)).GetProperty("state").GetString() == "Ready", 100);
             await using (var db = Open())

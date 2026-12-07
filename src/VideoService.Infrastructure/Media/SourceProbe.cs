@@ -30,7 +30,6 @@ public sealed class SourceProbe(ServicePaths paths, MediaToolRunner runner) : IS
         var v = videos[0];
         var format = json.RootElement.GetProperty("format");
         
-        // غياب الـSAR يعامل كـsquare pixels. القيمة الصريحة غير 1:1 تحتاج معالجة مختلفة للحفاظ على الشكل.
         if (GetOptionalJsonString(v, "codec_name") != "h264" || 
             GetOptionalJsonString(v, "pix_fmt") is not ("yuv420p" or "yuvj420p" or "yuv444p") ||
             GetOptionalJsonString(v, "sample_aspect_ratio") is not (null or "N/A" or "0:1" or "1:1") ||

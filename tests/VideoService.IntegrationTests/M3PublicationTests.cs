@@ -26,7 +26,6 @@ public sealed class M3PublicationTests
         var output = paths.ResolveRelative(claim.OutputPrefix);
         Directory.CreateDirectory(output);
         await File.WriteAllTextAsync(Path.Combine(output, "master.m3u8"), "#EXTM3U\n");
-        // نفشل SQLite INSERT داخل publication transaction بعد نقل الملفات لمحاكاة فشل DB عند الإنهاء.
         await db.Database.ExecuteSqlRawAsync("CREATE TRIGGER RejectPublication BEFORE INSERT ON VideoRenditions BEGIN SELECT RAISE(ABORT, 'Synthetic publication failure'); END;");
         await Assert.ThrowsAsync<DbUpdateException>(() => store.CommitValidatedHlsPublicationAsync(claim, new(2, 640, 360, false),
             [new(new("r360", 640, 360, 800000), claim.OutputPrefix + "/r360/index.m3u8", 100)], "{}", default));

@@ -20,7 +20,6 @@ let pendingCreate = readPendingCreate();
 
 async function api(url, options = {}) {
   const response = await fetch(url, options);
-  // DELETE قد يرجع 204 بلا جسم، ومسارات Health قد ترجع نصًا بدل JSON.
   const raw = await response.text();
   let body = null;
   if (raw) {
@@ -42,7 +41,6 @@ function message(id, text, error = false) {
 }
 
 function makeKey() {
-  // localhost بيئة آمنة في المتصفح، لذلك نولّد مفتاحًا عشوائيًا لكل عملية Create.
   return crypto.randomUUID();
 }
 
@@ -95,7 +93,6 @@ async function loadPlayback(id) {
   playbackLoadingFor = id;
   const generation = playbackGeneration;
   try {
-    // نطلب Playback descriptor حتى يتحقق API من جاهزية النشر قبل التشغيل.
     const descriptor = await api(`/api/v1/videos/${encodeURIComponent(id)}/playback`);
     if (id !== selectedId || generation !== playbackGeneration) return;
     if (descriptor.protocol !== 'hls' || !descriptor.url) throw new Error('Unsupported playback descriptor');
@@ -245,7 +242,6 @@ async function createAndUpload(event) {
   }
 
   const fingerprint = fingerprintOf(title, file);
-  // نفس المفتاح لنفس العملية فقط. لو تغيّر العنوان أو الملف نبدأ Create جديدة.
   if (pendingCreate.fingerprint && pendingCreate.fingerprint !== fingerprint) newCreateOperation(fingerprint);
   else { pendingCreate.fingerprint = fingerprint; savePendingCreate(); }
   actionBusy = true;
@@ -259,7 +255,6 @@ async function createAndUpload(event) {
       headers: { 'Content-Type': 'application/json', 'Idempotency-Key': pendingCreate.key },
       body: JSON.stringify({ title })
     });
-    // قد يرجع Create السابق الفيديو نفسه؛ نفحص حالته قبل إرسال bytes مرة أخرى.
     const current = await api(created.statusUrl);
     if (current.state === 'Created') {
       message('create-message', 'جاري رفع الملف...');
@@ -267,14 +262,12 @@ async function createAndUpload(event) {
       message('create-message', 'تم قبول الرفع. تابع الحالة أدناه.');
       newCreateOperation();
     } else if (current.state === 'Uploading') {
-      // إذا كان الرفع جاريًا، نحتفظ بالمفتاح حتى تتضح نتيجته أو يعود الفيديو إلى Created.
       message('create-message', 'يوجد Upload قيد التنفيذ لنفس الفيديو. احتفظنا بالمفتاح حتى تتضح النتيجة.');
     } else {
       message('create-message', `الطلب بنفس المفتاح أعاد فيديو موجودًا (${current.state})؛ لم يُرفع الملف مرة أخرى.`);
       newCreateOperation();
     }
   } catch (error) {
-    // عند غموض نتيجة Create أو Upload نحتفظ بالمفتاح للعثور على السجل نفسه عند الإعادة.
     message('create-message', `${error.message} — احتفظنا بالمفتاح لإعادة المحاولة.`, true);
   } finally {
     actionBusy = false;

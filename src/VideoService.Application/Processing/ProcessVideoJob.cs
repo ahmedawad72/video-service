@@ -85,6 +85,8 @@ public sealed class ProcessVideoJob(IJobStore store, ISourceProbe probe, IHlsEnc
         catch (MediaFailure error) when (error.Code is "invalid_media" or "encoder_failed")
         {
             // Tool failures while inspecting generated files describe an invalid output, not an invalid source.
+            logger.LogWarning(error, "Generated HLS validation failed: {Code}; diagnostic={Diagnostic}",
+                error.Code, error.Data["stderr"]);
             throw new MediaFailure("output_validation_failed");
         }
         var validationMs = watch.ElapsedMilliseconds - stageStart;

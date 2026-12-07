@@ -11,6 +11,9 @@ public sealed class OwnedMediaCleanup(ServicePaths paths)
 
     public void DeleteUpload(Guid video, Guid upload)
         => DeleteDirectory($"data/media/sources/{video:D}/{upload:D}");
+
+    public void DeleteSources(Guid video)
+        => DeleteDirectory($"data/media/sources/{video:D}");
     
     public void DeleteAttempt(Guid video, Guid attempt)
     {

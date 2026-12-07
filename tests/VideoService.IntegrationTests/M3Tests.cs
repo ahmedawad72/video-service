@@ -35,6 +35,41 @@ public sealed class M3Tests : IAsyncLifetime
     private CleanupJobs Cleanup(ServiceDbContext db) => new(db, new OwnedMediaCleanup(paths), NullLogger<CleanupJobs>.Instance);
 
     [Fact]
+    public async Task OldPermanentFailureReleasesSourceAndKeepsFailureRecord()
+    {
+        await using var db = Open();
+        var permanentId = await QueueAsync(db);
+        var store = new JobStore(db);
+        await store.MarkProcessingJobFailedAsync((await store.ClaimNextPendingTranscodeJobAsync(default))!,
+            "unsupported_media", default);
+        var source = (await db.Videos.AsNoTracking().SingleAsync()).SourceStorageKey!;
+        var sourcePath = paths.ResolveRelative(source);
+        await db.Videos.Where(video => video.Id == permanentId)
+            .ExecuteUpdateAsync(update => update.SetProperty(video => video.UpdatedAtUnixMs, 0L));
+
+        var retryableId = await QueueAsync(db);
+        await db.Jobs.Where(job => job.VideoId == retryableId)
+            .ExecuteUpdateAsync(update => update.SetProperty(job => job.MaxAttempts, 1));
+        await store.MarkProcessingJobFailedAsync((await store.ClaimNextPendingTranscodeJobAsync(default))!,
+            "encoder_failed", default);
+        await db.Videos.Where(video => video.Id == retryableId)
+            .ExecuteUpdateAsync(update => update.SetProperty(video => video.UpdatedAtUnixMs, 0L));
+        var retryableSource = (await db.Videos.AsNoTracking().SingleAsync(video => video.Id == retryableId)).SourceStorageKey!;
+
+        var storage = new OwnedMediaCleanup(paths);
+        var recovery = new RecoveryMaintenance(new JobRecovery(db), new UploadRecovery(db, storage),
+            Cleanup(db), db, storage, NullLogger<RecoveryMaintenance>.Instance);
+        await recovery.RunAsync(default);
+        await recovery.RunAsync(default);
+
+        Assert.False(File.Exists(sourcePath));
+        Assert.Null((await db.Videos.AsNoTracking().SingleAsync(video => video.Id == permanentId)).SourceStorageKey);
+        Assert.Equal("unsupported_media", (await db.Jobs.AsNoTracking().SingleAsync(job => job.VideoId == permanentId)).ErrorCode);
+        Assert.Equal(VideoState.Failed, (await db.Videos.AsNoTracking().SingleAsync(video => video.Id == permanentId)).State);
+        Assert.True(File.Exists(paths.ResolveRelative(retryableSource)));
+    }
+
+    [Fact]
     public async Task TransientFailuresHaveBackoffAndStopAtMaxAttempts()
     {
         await using var db = Open();

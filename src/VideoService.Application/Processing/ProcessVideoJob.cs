@@ -58,7 +58,7 @@ public sealed class ProcessVideoJob(IJobStore store, ISourceProbe probe, IHlsEnc
     private static async Task ObserveDuringCleanupAsync(Task task)
     {
         try { await task; }
-        catch (Exception) { /* سبب الفشل الأصلي يتعالج في ExecuteAsync. */ }
+        catch (Exception) { /* The original pipeline failure is handled by ExecuteAsync. */ }
     }
 
     private async Task RunPipelineAsync(ClaimedJob job, CancellationToken token)
@@ -77,7 +77,16 @@ public sealed class ProcessVideoJob(IJobStore store, ISourceProbe probe, IHlsEnc
         var transcodeMs = watch.ElapsedMilliseconds - stageStart;
         await store.UpdateProcessingStageAsync(job, ProcessingStage.Validating, token);
         stageStart = watch.ElapsedMilliseconds;
-        var outputs = await validator.ValidateHlsOutputsAndWriteMasterPlaylistAsync(work, job.OutputPrefix, source, specs, token);
+        IReadOnlyList<EncodedRendition> outputs;
+        try
+        {
+            outputs = await validator.ValidateHlsOutputsAndWriteMasterPlaylistAsync(work, job.OutputPrefix, source, specs, token);
+        }
+        catch (MediaFailure error) when (error.Code is "invalid_media" or "encoder_failed")
+        {
+            // Tool failures while inspecting generated files describe an invalid output, not an invalid source.
+            throw new MediaFailure("output_validation_failed");
+        }
         var validationMs = watch.ElapsedMilliseconds - stageStart;
         var publishStart = watch.ElapsedMilliseconds;
         await store.UpdateProcessingStageAsync(job, ProcessingStage.Publishing, token);

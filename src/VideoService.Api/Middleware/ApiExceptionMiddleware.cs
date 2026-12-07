@@ -1,4 +1,5 @@
 using VideoService.Application.Errors;
+using VideoService.Api.Mapping;
 
 namespace VideoService.Api.Middleware;
 
@@ -19,14 +20,14 @@ internal sealed class ApiExceptionMiddleware(RequestDelegate next, ILogger<ApiEx
                 VideoOperationException failure => (MapStatus(failure.Kind), failure.Code),
                 BadHttpRequestException bad => (bad.StatusCode, "invalid_request"),
                 IOException => (503, "storage_unavailable"),
-                OperationCanceledException => (408, "request_timeout"),
+                OperationCanceledException => (408, "upload_timeout"),
                 _ => (500, "internal_error")
             };
             logger.LogWarning("Request failed: {Code}; traceId={TraceId}", code, context.TraceIdentifier);
 
             // Return only stable public fields. Raw exception messages may contain internal paths or diagnostics.
             context.Response.Clear();
-            await Results.Problem(statusCode: status, title: code.Replace('_', ' '),
+            await Results.Problem(statusCode: status, title: PublicFailureMessages.For(code),
                 extensions: new Dictionary<string, object?>
                 {
                     ["code"] = code,

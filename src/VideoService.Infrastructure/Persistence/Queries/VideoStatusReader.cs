@@ -17,7 +17,8 @@ public sealed class VideoStatusReader(ServiceDbContext db) : IVideoStatusReader
 
         // Read the latest execution attempt for diagnostic state, even if no output was published.
         var attempt = await db.Attempts.AsNoTracking().Where(x => db.Jobs.Any(j => j.Id == x.JobId && j.VideoId == id))
-            .OrderByDescending(x => x.StartedAtUnixMs).FirstOrDefaultAsync(cancellationToken);
+            .OrderByDescending(x => x.StartedAtUnixMs).ThenByDescending(x => x.AttemptNumber)
+            .ThenByDescending(x => x.Id).FirstOrDefaultAsync(cancellationToken);
 
         // PublishedAttemptId selects visible output. Merely finding files or an older attempt is insufficient.
         var renditions = video.PublishedAttemptId.HasValue

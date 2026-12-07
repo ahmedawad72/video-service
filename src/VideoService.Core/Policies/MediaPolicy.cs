@@ -14,12 +14,13 @@ public static class MediaPolicy
         var longEdge = Math.Max(source.Width, source.Height);
        
         // Bound duration, both image edges and total pixel count before selecting encoding work.
-        if (!double.IsFinite(source.DurationSeconds) || 
-            source.DurationSeconds <= 0 || 
-            source.DurationSeconds > MaxSourceDurationSeconds ||
-            shortEdge < 2 || shortEdge > 2160
-            || longEdge > 3840 || (long)source.Width * source.Height > 3840L * 2160)
-                throw new MediaFailure("unsupported_media");
+        if (!double.IsFinite(source.DurationSeconds) || source.DurationSeconds <= 0)
+            throw new MediaFailure("invalid_duration");
+        if (source.DurationSeconds > MaxSourceDurationSeconds)
+            throw new MediaFailure("duration_too_long");
+        if (shortEdge < 2 || shortEdge > 2160 || longEdge > 3840 ||
+            (long)source.Width * source.Height > 3840L * 2160)
+            throw new MediaFailure("dimensions_unsupported");
 
         var result = new List<RenditionSpec>();
         foreach (var (edge, cap) in new[] { (360, 800_000), (480, 1_400_000), (720, 2_800_000) })

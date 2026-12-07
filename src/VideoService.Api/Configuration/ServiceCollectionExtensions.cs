@@ -9,6 +9,7 @@ using VideoService.Application.Processing;
 
 using VideoService.Infrastructure;
 using VideoService.Api.Security;
+using VideoService.Api.Mapping;
 
 namespace VideoService.Api.Configuration;
 
@@ -32,7 +33,7 @@ internal static class ServiceCollectionExtensions
                 options.InvalidModelStateResponseFactory = context => new BadRequestObjectResult(new ProblemDetails
                 {
                     Status = StatusCodes.Status400BadRequest,
-                    Title = "invalid request",
+                    Title = PublicFailureMessages.For("invalid_request"),
                     Extensions = { ["code"] = "invalid_request", ["traceId"] = context.HttpContext.TraceIdentifier }
                 })
                 { ContentTypes = { "application/problem+json" } };

@@ -23,9 +23,9 @@ public sealed class M2Tests
     [InlineData("small", 320, 180, true, 30, "libx264", null)]
     [InlineData("fps60", 640, 360, true, 60, "libx264", null)]
     [InlineData("odd", 321, 181, false, 30, "libx264", null)]
-    [InlineData("codec", 640, 360, false, 30, "mpeg4", "unsupported_media")]
-    [InlineData("sar", 640, 360, false, 30, "libx264", "unsupported_media")]
-    [InlineData("hdr", 640, 360, false, 30, "libx264", "unsupported_media")]
+    [InlineData("codec", 640, 360, false, 30, "mpeg4", "video_codec_unsupported")]
+    [InlineData("sar", 640, 360, false, 30, "libx264", "non_square_pixels")]
+    [InlineData("hdr", 640, 360, false, 30, "libx264", "hdr_unsupported")]
     [InlineData("rotation90", 640, 360, true, 30, "libx264", null)]
     [InlineData("rotation180", 640, 360, true, 30, "libx264", null)]
     [InlineData("rotation270", 640, 360, true, 30, "libx264", null)]
@@ -99,11 +99,11 @@ public sealed class M2Tests
     }
 
     [Theory]
-    [InlineData(10801, 640, 360)]
-    [InlineData(0, 640, 360)]
-    [InlineData(5, 4000, 2160)]
-    public void PolicyRejectsOutOfBudgetInput(double duration, int width, int height) =>
-        Assert.Throws<MediaFailure>(() => MediaPolicy.SelectRenditionsForSource(new(duration, width, height, false)));
+    [InlineData(10801, 640, 360, "duration_too_long")]
+    [InlineData(0, 640, 360, "invalid_duration")]
+    [InlineData(5, 4000, 2160, "dimensions_unsupported")]
+    public void PolicyRejectsOutOfBudgetInput(double duration, int width, int height, string code) =>
+        Assert.Equal(code, Assert.Throws<MediaFailure>(() => MediaPolicy.SelectRenditionsForSource(new(duration, width, height, false))).Code);
 
     [Fact]
     public void PolicyAcceptsThreeHourSource() =>

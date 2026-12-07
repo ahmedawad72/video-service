@@ -201,6 +201,7 @@
         "type": "Project",
         "dependencies": {
           "Microsoft.NET.Test.Sdk": "[17.14.1, )",
+          "VideoService.Api": "[1.0.0, )",
           "VideoService.Infrastructure": "[1.0.0, )",
           "xunit": "[2.9.3, )"
         }

@@ -22,7 +22,13 @@ public sealed class RecoveryMaintenance(JobRecovery jobs, UploadRecovery uploads
                 video.UpdatedAtUnixMs < cutoff && db.Jobs.Any(job => job.VideoId == video.Id &&
                     job.Kind == JobKind.Transcode && job.Status == JobStatus.Failed &&
                     (job.ErrorCode == "invalid_media" || job.ErrorCode == "unsupported_media" ||
-                     job.ErrorCode == "output_validation_failed")))
+                     job.ErrorCode == "output_validation_failed" || job.ErrorCode == "video_stream_unsupported" ||
+                     job.ErrorCode == "audio_stream_unsupported" || job.ErrorCode == "video_codec_unsupported" ||
+                     job.ErrorCode == "audio_codec_unsupported" || job.ErrorCode == "pixel_format_unsupported" ||
+                     job.ErrorCode == "non_square_pixels" || job.ErrorCode == "hdr_unsupported" ||
+                     job.ErrorCode == "rotation_unsupported" || job.ErrorCode == "duration_missing" ||
+                     job.ErrorCode == "invalid_duration" || job.ErrorCode == "duration_too_long" ||
+                     job.ErrorCode == "dimensions_unsupported")))
             .Select(video => video.Id).Take(50).ToListAsync(token);
         foreach (var videoId in failedSources)
         {

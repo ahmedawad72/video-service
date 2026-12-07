@@ -3,7 +3,6 @@ using VideoService.Core;
 
 namespace VideoService.Application.Abstractions;
 
-// حدود الـdurable queue؛ كل كتابة تعيد التحقق من Lease داخل Database.
 public interface IJobStore
 {
     Task<ClaimedJob?> ClaimNextPendingTranscodeJobAsync(CancellationToken cancellationToken);

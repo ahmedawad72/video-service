@@ -82,6 +82,25 @@ The setup script prepares service-local dependencies and FFmpeg, applies SQLite 
 
 The API hosts processing by default. For a separate Worker, set `VIDEO_SERVICE_WORKER_MODE=external` for the API and run `src/VideoService.Worker` with the same service root and database.
 
+## Connect a private backend
+
+Set `VIDEO_SERVICE_MODE=integration` to require a management key for the video API and signed links for HLS playback. The application backend keeps the management key and decides which users may watch each video. Generate independent 32-byte keys and store them in the service and backend secret stores as appropriate. The playback key stays with Video Service.
+
+| Setting | Purpose |
+| --- | --- |
+| `VIDEO_SERVICE_MANAGEMENT_KEY` | 64 hexadecimal characters; shared with the trusted backend |
+| `VIDEO_SERVICE_PLAYBACK_KEY` | Independent 64-character signing key held by Video Service |
+| `VIDEO_SERVICE_PLAYBACK_ORIGINS` | Comma-separated browser origins allowed to fetch signed media |
+| `VIDEO_SERVICE_MAX_UPLOAD_MIB` | Maximum upload size, 512 by default |
+| `VIDEO_SERVICE_UPLOAD_TIMEOUT_SECONDS` | Upload request timeout, 540 by default |
+| `VIDEO_SERVICE_PROCESSING_TIMEOUT_SECONDS` | End-to-end processing attempt timeout, 1200 by default |
+
+Run migrations before starting the API. For a separate Worker, set `VIDEO_SERVICE_WORKER_MODE=external` on the API and run `VideoService.Worker` against the same service root. Keep the service database and media directories on persistent storage.
+
+The trusted backend calls `POST /api/v1/videos` with a stable `Idempotency-Key`, stores the returned video ID with its own content record, streams the file to `PUT /api/v1/videos/{id}/content`, and polls `GET /api/v1/videos/{id}` until `Ready` or `Failed`. After authorizing a viewer, it requests `GET /api/v1/videos/{id}/playback` and returns the signed media URL to the browser. Management requests use `Authorization: Bearer <management-key>`. The browser loads the signed master playlist and its variant playlists and segments. Obtain a new playback URL through the backend after expiry.
+
+When serving browsers on a different origin, expose the media path over HTTPS through a reverse proxy that preserves the full path and query string. Match its upload size and timeout settings to the service. Check `/health/ready` and `/api/v1/operations`, and use `./tools/Test-M4.ps1 -Mode release` to verify the local integration, recovery, and snapshot restore flows. Test upload and playback from the actual application origin before enabling it for viewers.
+
 ## Evaluate behavior
 
 The repository includes tests and local evaluation tooling for lifecycle behavior, interruption/recovery, publication, and synthetic media:

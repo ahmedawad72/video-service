@@ -5,7 +5,6 @@ using VideoService.Application.Abstractions;
 using VideoService.Core;
 
 namespace VideoService.Application.Processing;
-// ينسق خطوات المعالجة عبر Interfaces؛ لا يعرف EF أو absolute paths أو HostedService.
 public sealed class ProcessVideoJob(IJobStore store, ISourceProbe probe, IHlsEncoder encoder, IHlsOutputValidator validator, IProcessingStorage storage, ILogger<ProcessVideoJob> logger,
     IJobHeartbeat? heartbeat = null, MediaWorkLimits? limits = null)
 {
@@ -50,7 +49,6 @@ public sealed class ProcessVideoJob(IJobStore store, ISourceProbe probe, IHlsEnc
         }
         finally
         {
-            // نلغي أي شغل مستمر وننتظره قبل إغلاق الـScope، مع الاحتفاظ بسبب الفشل الأول.
             budget.Cancel();
             await ObserveDuringCleanupAsync(pipeline);
             if (renewal is not null) await ObserveDuringCleanupAsync(renewal);
@@ -60,7 +58,7 @@ public sealed class ProcessVideoJob(IJobStore store, ISourceProbe probe, IHlsEnc
     private static async Task ObserveDuringCleanupAsync(Task task)
     {
         try { await task; }
-        catch (Exception) { /* سبب الفشل الأصلي يتعالج في ExecuteAsync. */ }
+        catch (Exception) { /* The original pipeline failure is handled by ExecuteAsync. */ }
     }
 
     private async Task RunPipelineAsync(ClaimedJob job, CancellationToken token)
@@ -79,7 +77,18 @@ public sealed class ProcessVideoJob(IJobStore store, ISourceProbe probe, IHlsEnc
         var transcodeMs = watch.ElapsedMilliseconds - stageStart;
         await store.UpdateProcessingStageAsync(job, ProcessingStage.Validating, token);
         stageStart = watch.ElapsedMilliseconds;
-        var outputs = await validator.ValidateHlsOutputsAndWriteMasterPlaylistAsync(work, job.OutputPrefix, source, specs, token);
+        IReadOnlyList<EncodedRendition> outputs;
+        try
+        {
+            outputs = await validator.ValidateHlsOutputsAndWriteMasterPlaylistAsync(work, job.OutputPrefix, source, specs, token);
+        }
+        catch (MediaFailure error) when (error.Code is "invalid_media" or "encoder_failed")
+        {
+            // Tool failures while inspecting generated files describe an invalid output, not an invalid source.
+            logger.LogWarning(error, "Generated HLS validation failed: {Code}; diagnostic={Diagnostic}",
+                error.Code, error.Data["stderr"]);
+            throw new MediaFailure("output_validation_failed");
+        }
         var validationMs = watch.ElapsedMilliseconds - stageStart;
         var publishStart = watch.ElapsedMilliseconds;
         await store.UpdateProcessingStageAsync(job, ProcessingStage.Publishing, token);
@@ -89,7 +98,6 @@ public sealed class ProcessVideoJob(IJobStore store, ISourceProbe probe, IHlsEnc
         var published = await store.CommitValidatedHlsPublicationAsync(job, source, outputs, JsonSerializer.Serialize(timings, MetricsJson), token);
 
         if (!published) throw new MediaFailure("job_ownership_lost");
-        // القياس في الـLog يشمل تأكيد الـDB commit. القياس المحفوظ داخل المعاملة ينتهي قبله.
         var elapsedAfterCommit = watch.ElapsedMilliseconds;
         var completedTimings = timings with { PublishMs = elapsedAfterCommit - publishStart, ReadyProcessingMs = elapsedAfterCommit };
         logger.LogInformation("Processing completed; published={Published}; timings={Timings}", published,

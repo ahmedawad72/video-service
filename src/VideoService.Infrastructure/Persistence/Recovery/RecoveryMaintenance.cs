@@ -5,7 +5,6 @@ using Microsoft.Extensions.Logging;
 using VideoService.Core;
 namespace VideoService.Infrastructure.Persistence.Recovery;
 
-// Cleanup ?reconciliation ??????? ??? ???? ??????? ?? ????? ?? ????? ??? in-memory queue.
 public sealed class RecoveryMaintenance(JobRecovery jobs, UploadRecovery uploads, CleanupJobs cleanup,
     ServiceDbContext db, OwnedMediaCleanup storage, ILogger<RecoveryMaintenance> logger) : IRecoveryMaintenance
 {
@@ -17,13 +16,19 @@ public sealed class RecoveryMaintenance(JobRecovery jobs, UploadRecovery uploads
         { logger.LogWarning(error, "Abandoned upload cleanup deferred"); }
         await cleanup.RunAsync(token);
         var cutoff = DateTimeOffset.UtcNow.AddHours(-24).ToUnixTimeMilliseconds();
-        // ??????? ??? ????? ??????? ????? ??? ???? ?????? ??? ??? ????? ?????? ?? Database.
+        // Preserve the failed record and its error while reclaiming sources that cannot be retried.
         var failedSources = await db.Videos.AsNoTracking()
             .Where(video => video.State == VideoState.Failed && video.SourceStorageKey != null &&
                 video.UpdatedAtUnixMs < cutoff && db.Jobs.Any(job => job.VideoId == video.Id &&
                     job.Kind == JobKind.Transcode && job.Status == JobStatus.Failed &&
                     (job.ErrorCode == "invalid_media" || job.ErrorCode == "unsupported_media" ||
-                     job.ErrorCode == "output_validation_failed")))
+                     job.ErrorCode == "output_validation_failed" || job.ErrorCode == "video_stream_unsupported" ||
+                     job.ErrorCode == "audio_stream_unsupported" || job.ErrorCode == "video_codec_unsupported" ||
+                     job.ErrorCode == "audio_codec_unsupported" || job.ErrorCode == "pixel_format_unsupported" ||
+                     job.ErrorCode == "non_square_pixels" || job.ErrorCode == "hdr_unsupported" ||
+                     job.ErrorCode == "rotation_unsupported" || job.ErrorCode == "duration_missing" ||
+                     job.ErrorCode == "invalid_duration" || job.ErrorCode == "duration_too_long" ||
+                     job.ErrorCode == "dimensions_unsupported")))
             .Select(video => video.Id).Take(50).ToListAsync(token);
         foreach (var videoId in failedSources)
         {

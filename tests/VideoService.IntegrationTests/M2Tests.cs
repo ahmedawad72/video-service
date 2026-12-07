@@ -23,9 +23,9 @@ public sealed class M2Tests
     [InlineData("small", 320, 180, true, 30, "libx264", null)]
     [InlineData("fps60", 640, 360, true, 60, "libx264", null)]
     [InlineData("odd", 321, 181, false, 30, "libx264", null)]
-    [InlineData("codec", 640, 360, false, 30, "mpeg4", "unsupported_media")]
-    [InlineData("sar", 640, 360, false, 30, "libx264", "unsupported_media")]
-    [InlineData("hdr", 640, 360, false, 30, "libx264", "unsupported_media")]
+    [InlineData("codec", 640, 360, false, 30, "mpeg4", "video_codec_unsupported")]
+    [InlineData("sar", 640, 360, false, 30, "libx264", "non_square_pixels")]
+    [InlineData("hdr", 640, 360, false, 30, "libx264", "hdr_unsupported")]
     [InlineData("rotation90", 640, 360, true, 30, "libx264", null)]
     [InlineData("rotation180", 640, 360, true, 30, "libx264", null)]
     [InlineData("rotation270", 640, 360, true, 30, "libx264", null)]
@@ -82,7 +82,6 @@ public sealed class M2Tests
             var renditions = await db.Renditions.ToListAsync();
             Assert.NotEmpty(renditions);
             Assert.All(renditions, x => { Assert.True(x.Width <= source.Width && x.Height <= source.Height); Assert.Equal(0, x.Width % 2); Assert.Equal(0, x.Height % 2); });
-            // HLS validator فك كل rendition بالفعل؛ نفحص FPS الفعلي أيضاً.
             var probe = await runner.RunMediaToolAsync("ffprobe", ["-v", "error", "-protocol_whitelist", "file", "-select_streams", "v:0",
                 "-show_entries", "stream=r_frame_rate", "-of", "json", paths.ResolveRelative(renditions[0].PlaylistKey)], paths.Root, TimeSpan.FromSeconds(15), default);
             Assert.Contains("30/1", probe.StandardOutput);
@@ -100,11 +99,11 @@ public sealed class M2Tests
     }
 
     [Theory]
-    [InlineData(10801, 640, 360)]
-    [InlineData(0, 640, 360)]
-    [InlineData(5, 4000, 2160)]
-    public void PolicyRejectsOutOfBudgetInput(double duration, int width, int height) =>
-        Assert.Throws<MediaFailure>(() => MediaPolicy.SelectRenditionsForSource(new(duration, width, height, false)));
+    [InlineData(10801, 640, 360, "duration_too_long")]
+    [InlineData(0, 640, 360, "invalid_duration")]
+    [InlineData(5, 4000, 2160, "dimensions_unsupported")]
+    public void PolicyRejectsOutOfBudgetInput(double duration, int width, int height, string code) =>
+        Assert.Equal(code, Assert.Throws<MediaFailure>(() => MediaPolicy.SelectRenditionsForSource(new(duration, width, height, false))).Code);
 
     [Fact]
     public void PolicyAcceptsThreeHourSource() =>
@@ -124,7 +123,6 @@ public sealed class M2Tests
         var specs = MediaPolicy.SelectRenditionsForSource(source);
         await new HlsEncoder(paths, runner).EncodeHlsRenditionsAsync("fixture.mp4", "work", source, specs, default);
 
-        // نفس الاسم والـContainer صالحين، لكن Segment في منتصف الـRendition أبعادها من جودة تانية.
         File.Copy(paths.ResolveRelative("work/r480/segment_00001.ts"), paths.ResolveRelative("work/r720/segment_00001.ts"), overwrite: true);
         var error = await Assert.ThrowsAsync<MediaFailure>(() => new HlsOutputValidator(paths, runner)
             .ValidateHlsOutputsAndWriteMasterPlaylistAsync("work", "outputs", source, specs, default));

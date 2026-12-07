@@ -11,7 +11,6 @@ export async function assertAvSync(root, output, source, isolated, renditions) {
     const args = ['-hide_banner', '-nostdin', '-protocol_whitelist', 'file', '-i', input, '-t', '120',
       '-vf', 'crop=16:16:16:16,blackdetect=d=0.05:pix_th=0.1:pic_th=0.98',
       '-af', 'silencedetect=n=-35dB:d=0.07', '-f', 'null', '-'];
-    // FFmpeg يكتب توقيت بداية الإشارة المرئية والصوتية على stderr في نفس عملية الـdecode.
     const result = spawnSync(ffmpeg, args, { encoding: 'utf8', windowsHide: true });
     if (result.error) throw result.error;
     if (result.status !== 0) throw new Error(`A/V sync decode failed for ${name}: ${result.stderr}`);

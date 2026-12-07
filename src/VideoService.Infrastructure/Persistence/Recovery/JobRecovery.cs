@@ -2,7 +2,6 @@ using Microsoft.EntityFrameworkCore;
 using VideoService.Core;
 namespace VideoService.Infrastructure.Persistence.Recovery;
 
-// استرداد lease منتهية Transaction واحدة؛ token القديم لا يعود صالحاً بعد إعادة الحجز.
 public sealed class JobRecovery(ServiceDbContext db)
 {
     public async Task RunAsync(CancellationToken token)

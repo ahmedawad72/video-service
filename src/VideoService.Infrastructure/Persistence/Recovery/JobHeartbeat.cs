@@ -6,7 +6,6 @@ using VideoService.Core;
 using VideoService.Infrastructure.Persistence.Stores;
 namespace VideoService.Infrastructure.Persistence.Recovery;
 
-// Scope مستقل لكل heartbeat لأن DbContext الخاص بالـpipeline ليس thread-safe.
 public sealed class JobHeartbeat(IServiceScopeFactory scopes) : IJobHeartbeat
 {
     public async Task RunAsync(ClaimedJob job, CancellationToken token)

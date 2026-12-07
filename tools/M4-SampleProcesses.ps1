@@ -1,6 +1,5 @@
 param([int]$WorkerId, [string]$ActiveProcessFile)
 
-# نرصد الـWorker وعمليات FFmpeg التي سجلها بنفسه. العينات لا تشمل عمليات مشاريع أخرى.
 while (Get-Process -Id $WorkerId -ErrorAction SilentlyContinue) {
     try {
         $file = [IO.File]::Open($ActiveProcessFile, 'Open', 'Read', 'ReadWrite')
@@ -18,7 +17,6 @@ while (Get-Process -Id $WorkerId -ErrorAction SilentlyContinue) {
         @{ timeMs=[DateTimeOffset]::UtcNow.ToUnixTimeMilliseconds(); processes=$processes } |
             ConvertTo-Json -Compress -Depth 3
     } catch [System.IO.IOException] {
-        # الـWorker قد يسجل انتهاء أو بدء عملية أثناء قراءة الملف.
     }
     Start-Sleep -Milliseconds 250
 }

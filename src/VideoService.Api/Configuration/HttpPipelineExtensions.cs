@@ -10,7 +10,6 @@ internal static class HttpPipelineExtensions
     {
         app.UseMiddleware<ApiExceptionMiddleware>();
 
-        // صفحة الاختبار محلية. الفيديوهات تُقدّم من خلال MediaController بعد التحقق من النشر.
         if (includeLocalTestPage && !app.ApplicationServices.GetRequiredService<IntegrationAccess>().Enabled)
         {
             app.UseDefaultFiles();

@@ -261,7 +261,6 @@ async function serveDemo(seedApi, hosts, fixture) {
   const outputBytes = await inspectAssets(video, renditions);
   await seedApi.stop();
 
-  // تجهيز الفيديو يتم محليًا قبل تشغيل Kestrel. اتصال المتصفح يبدأ بعد تأكيد الـListener.
   let listenerBound = false;
   const api = startHost('api', [binary('Api')], line => {
     if (line.startsWith('{')) {
@@ -528,7 +527,6 @@ async function main() {
       if (event.State?.ProcessId) {
         observed.startedTools.push(event.State.ProcessId);
         activeIds.add(event.State.ProcessId);
-        // إتاحة الـPIDs المملوكة للمراقب بدون الاستعلام عن عمليات النظام الأخرى.
         writeFileSync(activeProcessFile, [...activeIds].join(' '));
       }
       if (event.State?.Published === true) observed.timings = JSON.parse(event.State.Timings);
@@ -571,7 +569,6 @@ async function main() {
           throw new Error(`Rendition ladder mismatch for ${fixture.id}`);
         }
         const outputBytes = await inspectAssets(video, renditions);
-        // أول عملية داخل Scope هي ffprobe، والثانية هي FFmpeg الذي ينتج كل الـRenditions.
         const [probeId, encoderId] = observed.startedTools;
         const runSamples = samples.filter(sample => sample.timeMs >= entry.StartedAtUnixMs && sample.timeMs <= entry.CompletedAtUnixMs);
         const resources = summarizeSamples(runSamples, worker.child.pid, encoderId, new Set(observed.startedTools), observed.timings.transcodeMs);
